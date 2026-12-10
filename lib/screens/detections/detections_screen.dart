@@ -23,11 +23,18 @@ class _DetectionsScreenState extends ConsumerState<DetectionsScreen> {
   double _minConfidence = 0.0;
   static const int _hourPageSize = 30;
   final Map<String, int> _hourVisibleCounts = {};
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
     ref.invalidate(todayDetectionsProvider);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -112,7 +119,8 @@ class _DetectionsScreenState extends ConsumerState<DetectionsScreen> {
                     );
                   }
 
-                  // Group by hour
+                  // Group by hour and flatten into uniform virtualized rows so
+                  // the vertical scrollbar remains accurate even with many cards.
                   final byHour = <String, List<dynamic>>{};
                   for (final d in filtered) {
                     final hour = d.time.length >= 2 ? d.time.substring(0, 2) : '00';
@@ -121,57 +129,70 @@ class _DetectionsScreenState extends ConsumerState<DetectionsScreen> {
                   final sortedHours = byHour.keys.toList()
                     ..sort((a, b) => b.compareTo(a));
 
-                  return ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 80),
-                    itemCount: sortedHours.length,
-                    itemBuilder: (context, index) {
-                      final hour = sortedHours[index];
-                      final hourDetections = byHour[hour]!;
-                      final visibleCount =
-                          _hourVisibleCounts[hour] ?? _hourPageSize;
-                      final displayed = hourDetections.length > visibleCount
-                          ? hourDetections.sublist(0, visibleCount)
-                          : hourDetections;
-                      final remaining =
-                          hourDetections.length - displayed.length;
-                      final nextBatch = remaining > _hourPageSize
-                          ? _hourPageSize
-                          : remaining;
+                  final rowBuilders = <WidgetBuilder>[];
+                  for (final hour in sortedHours) {
+                    final hourDetections = byHour[hour]!;
+                    final visibleCount =
+                        _hourVisibleCounts[hour] ?? _hourPageSize;
+                    final displayed = hourDetections.length > visibleCount
+                        ? hourDetections.sublist(0, visibleCount)
+                        : hourDetections;
+                    final remaining =
+                        hourDetections.length - displayed.length;
+                    final nextBatch = remaining > _hourPageSize
+                        ? _hourPageSize
+                        : remaining;
 
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SectionHeader(
-                            title: '$hour:00 - $hour:59',
-                            icon: Icons.schedule,
-                            trailing: l10n.detectionsCount(
-                              hourDetections.length,
-                            ),
-                          ),
-                          ...displayed.map(
-                            (d) => DetectionCard(
-                              detection: d,
-                              apiService: api,
-                              onTap: () => _onDetectionTap(context, d),
-                            ),
-                          ),
-                          if (remaining > 0)
-                            Center(
-                              child: LoadMoreButton(
-                                nextBatch: nextBatch,
-                                displayedCount: displayed.length,
-                                totalCount: hourDetections.length,
-                                onPressed: () {
-                                  setState(() {
-                                    _hourVisibleCounts[hour] =
-                                        visibleCount + _hourPageSize;
-                                  });
-                                },
-                              ),
-                            ),
-                        ],
+                    rowBuilders.add(
+                      (_) => SectionHeader(
+                        title: '$hour:00 - $hour:59',
+                        icon: Icons.schedule,
+                        trailing: l10n.detectionsCount(hourDetections.length),
+                      ),
+                    );
+                    for (final d in displayed) {
+                      rowBuilders.add(
+                        (_) => DetectionCard(
+                          detection: d,
+                          apiService: api,
+                          onTap: () => _onDetectionTap(context, d),
+                        ),
                       );
-                    },
+                    }
+                    if (remaining > 0) {
+                      rowBuilders.add(
+                        (_) => Center(
+                          child: LoadMoreButton(
+                            nextBatch: nextBatch,
+                            displayedCount: displayed.length,
+                            totalCount: hourDetections.length,
+                            onPressed: () {
+                              setState(() {
+                                _hourVisibleCounts[hour] =
+                                    visibleCount + _hourPageSize;
+                              });
+                            },
+                          ),
+                        ),
+                      );
+                    }
+                  }
+
+                  return ScrollConfiguration(
+                    behavior: ScrollConfiguration.of(
+                      context,
+                    ).copyWith(scrollbars: false),
+                    child: Scrollbar(
+                      controller: _scrollController,
+                      interactive: true,
+                      child: ListView.builder(
+                        controller: _scrollController,
+                        padding: const EdgeInsets.only(bottom: 80),
+                        itemCount: rowBuilders.length,
+                        itemBuilder: (context, index) =>
+                            rowBuilders[index](context),
+                      ),
+                    ),
                   );
                 },
                 loading: () => CenteredLoadingIndicator(message: l10n.loading),

@@ -63,6 +63,11 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
   bool _isPeriodFilterOpen = true;
   static const int _groupPageSize = 30;
   final Map<String, int> _groupVisibleCounts = {};
+  final Set<String> _expandedGroups = {};
+  final Set<String> _autoExpandedPeriodKeys = {};
+  final ScrollController _byDateScrollController = ScrollController();
+  final ScrollController _bySpeciesScrollController = ScrollController();
+  final ScrollController _byPeriodScrollController = ScrollController();
 
   @override
   void initState() {
@@ -120,7 +125,78 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
   @override
   void dispose() {
     _tabController.dispose();
+    _byDateScrollController.dispose();
+    _bySpeciesScrollController.dispose();
+    _byPeriodScrollController.dispose();
     super.dispose();
+  }
+
+  void _toggleGroup(String groupKey) {
+    setState(() {
+      if (!_expandedGroups.remove(groupKey)) {
+        _expandedGroups.add(groupKey);
+      }
+    });
+  }
+
+  Widget _buildVirtualizedList({
+    required ScrollController controller,
+    required List<WidgetBuilder> rowBuilders,
+  }) {
+    return ScrollConfiguration(
+      behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+      child: Scrollbar(
+        controller: controller,
+        interactive: true,
+        child: ListView.builder(
+          controller: controller,
+          padding: const EdgeInsets.only(bottom: 80),
+          itemCount: rowBuilders.length,
+          itemBuilder: (context, index) => rowBuilders[index](context),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGroupHeader({
+    required String groupKey,
+    required bool isExpanded,
+    required Widget leading,
+    required Widget title,
+    Widget? subtitle,
+    Widget? trailing,
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListTile(
+          key: ValueKey('header_$groupKey'),
+          leading: leading,
+          title: title,
+          subtitle: subtitle,
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (trailing != null) ...[
+                trailing,
+                const SizedBox(width: 8),
+              ],
+              AnimatedRotation(
+                turns: isExpanded ? 0.5 : 0.0,
+                duration: const Duration(milliseconds: 200),
+                child: Icon(
+                  Icons.expand_more,
+                  size: 22,
+                  color: isExpanded ? AppColors.primaryLight : AppColors.textHint,
+                ),
+              ),
+            ],
+          ),
+          onTap: () => _toggleGroup(groupKey),
+        ),
+        Divider(height: 1, color: AppColors.divider),
+      ],
+    );
   }
 
   @override
@@ -320,17 +396,17 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                   }
 
                   if (_isGroupByTime) {
-                    return ListView.builder(
-                      padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: hoursList.length,
-                      itemBuilder: (context, index) {
-                        final item = hoursList[index];
-                        final hour = (item['hour'] ?? '00').toString();
-                        final count = (item['count'] as num?)?.toInt() ?? 0;
-                        final groupKey = 'bydate_hour_${dateStr}_$hour';
+                    final rowBuilders = <WidgetBuilder>[];
+                    for (final item in hoursList) {
+                      final hour = (item['hour'] ?? '00').toString();
+                      final count = (item['count'] as num?)?.toInt() ?? 0;
+                      final groupKey = 'bydate_hour_${dateStr}_$hour';
+                      final isExpanded = _expandedGroups.contains(groupKey);
 
-                        return ExpansionTile(
-                          key: PageStorageKey(groupKey),
+                      rowBuilders.add(
+                        (_) => _buildGroupHeader(
+                          groupKey: groupKey,
+                          isExpanded: isExpanded,
                           leading: Icon(
                             Icons.schedule,
                             color: AppColors.primaryLight,
@@ -339,57 +415,53 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                             '$hour:00 - $hour:59',
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                l10n.detectionsCount(count),
-                                style: TextStyle(
-                                  color: AppColors.textHint,
-                                  fontSize: 13,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.expand_more, size: 20),
-                            ],
-                          ),
-                          children: [
-                            Consumer(
-                              builder: (context, ref, child) {
-                                final detsAsync = ref.watch(
-                                  detectionsForDateHourProvider((
-                                    date: dateStr,
-                                    hour: hour,
-                                    minConfidence: _minConfidence,
-                                  )),
-                                );
-                                return _buildLazyDetectionsList(
-                                  detsAsync: detsAsync,
-                                  groupKey: groupKey,
-                                  api: api,
-                                  dateStr: dateStr,
-                                  l10n: l10n,
-                                );
-                              },
+                          trailing: Text(
+                            l10n.detectionsCount(count),
+                            style: TextStyle(
+                              color: AppColors.textHint,
+                              fontSize: 13,
                             ),
-                          ],
+                          ),
+                        ),
+                      );
+
+                      if (isExpanded) {
+                        final detsAsync = ref.watch(
+                          detectionsForDateHourProvider((
+                            date: dateStr,
+                            hour: hour,
+                            minConfidence: _minConfidence,
+                          )),
                         );
-                      },
+                        _appendLazyDetectionsRows(
+                          rowBuilders: rowBuilders,
+                          detsAsync: detsAsync,
+                          groupKey: groupKey,
+                          api: api,
+                          dateStr: dateStr,
+                          l10n: l10n,
+                        );
+                      }
+                    }
+
+                    return _buildVirtualizedList(
+                      controller: _byDateScrollController,
+                      rowBuilders: rowBuilders,
                     );
                   } else {
-                    return ListView.builder(
-                      padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: speciesList.length,
-                      itemBuilder: (context, index) {
-                        final item = speciesList[index];
-                        final speciesName =
-                            (item['Com_Name'] ?? l10n.unknown).toString();
-                        final sciName = (item['Sci_Name'] ?? '').toString();
-                        final count = (item['count'] as num?)?.toInt() ?? 0;
-                        final groupKey = 'bydate_sp_${dateStr}_$sciName';
+                    final rowBuilders = <WidgetBuilder>[];
+                    for (final item in speciesList) {
+                      final speciesName =
+                          (item['Com_Name'] ?? l10n.unknown).toString();
+                      final sciName = (item['Sci_Name'] ?? '').toString();
+                      final count = (item['count'] as num?)?.toInt() ?? 0;
+                      final groupKey = 'bydate_sp_${dateStr}_$sciName';
+                      final isExpanded = _expandedGroups.contains(groupKey);
 
-                        return ExpansionTile(
-                          key: PageStorageKey(groupKey),
+                      rowBuilders.add(
+                        (_) => _buildGroupHeader(
+                          groupKey: groupKey,
+                          isExpanded: isExpanded,
                           leading: Container(
                             width: 40,
                             height: 40,
@@ -419,28 +491,31 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                               color: AppColors.textHint,
                             ),
                           ),
-                          children: [
-                            Consumer(
-                              builder: (context, ref, child) {
-                                final detsAsync = ref.watch(
-                                  detectionsForDateSpeciesProvider((
-                                    date: dateStr,
-                                    species: sciName,
-                                    minConfidence: _minConfidence,
-                                  )),
-                                );
-                                return _buildLazyDetectionsList(
-                                  detsAsync: detsAsync,
-                                  groupKey: groupKey,
-                                  api: api,
-                                  dateStr: dateStr,
-                                  l10n: l10n,
-                                );
-                              },
-                            ),
-                          ],
+                        ),
+                      );
+
+                      if (isExpanded) {
+                        final detsAsync = ref.watch(
+                          detectionsForDateSpeciesProvider((
+                            date: dateStr,
+                            species: sciName,
+                            minConfidence: _minConfidence,
+                          )),
                         );
-                      },
+                        _appendLazyDetectionsRows(
+                          rowBuilders: rowBuilders,
+                          detsAsync: detsAsync,
+                          groupKey: groupKey,
+                          api: api,
+                          dateStr: dateStr,
+                          l10n: l10n,
+                        );
+                      }
+                    }
+
+                    return _buildVirtualizedList(
+                      controller: _byDateScrollController,
+                      rowBuilders: rowBuilders,
                     );
                   }
                 },
@@ -459,14 +534,15 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
     );
   }
 
-  Widget _buildLazyDetectionsList({
+  void _appendLazyDetectionsRows({
+    required List<WidgetBuilder> rowBuilders,
     required AsyncValue<List<Detection>> detsAsync,
     required String groupKey,
     required ApiService api,
     required String dateStr,
     required AppLocalizations l10n,
   }) {
-    return detsAsync.when(
+    detsAsync.when(
       data: (detections) {
         final visibleCount = _groupVisibleCounts[groupKey] ?? _groupPageSize;
         final displayed = detections.length > visibleCount
@@ -477,17 +553,24 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
             ? _groupPageSize
             : remaining;
 
-        return Column(
-          children: [
-            if (detsAsync.isRefreshing)
-              LinearProgressIndicator(
-                minHeight: 2.5,
-                color: AppColors.primaryLight,
-                backgroundColor: Colors.transparent,
-              ),
-            ...displayed.map((d) => _buildDismissibleRecording(d, api, dateStr)),
-            if (remaining > 0)
-              LoadMoreButton(
+        if (detsAsync.isRefreshing) {
+          rowBuilders.add(
+            (_) => LinearProgressIndicator(
+              minHeight: 2.5,
+              color: AppColors.primaryLight,
+              backgroundColor: Colors.transparent,
+            ),
+          );
+        }
+
+        for (final d in displayed) {
+          rowBuilders.add((_) => _buildDismissibleRecording(d, api, dateStr));
+        }
+
+        if (remaining > 0) {
+          rowBuilders.add(
+            (_) => Center(
+              child: LoadMoreButton(
                 nextBatch: nextBatch,
                 displayedCount: displayed.length,
                 totalCount: detections.length,
@@ -498,33 +581,44 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                   });
                 },
               ),
-          ],
+            ),
+          );
+        }
+      },
+      loading: () {
+        rowBuilders.add((_) => InlineLoadingIndicator(message: l10n.loading));
+      },
+      error: (e, _) {
+        rowBuilders.add(
+          (_) => Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              '${l10n.errorOccurred}: $e',
+              style: TextStyle(color: AppColors.error),
+            ),
+          ),
         );
       },
-      loading: () => InlineLoadingIndicator(message: l10n.loading),
-      error: (e, _) => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          '${l10n.errorOccurred}: $e',
-          style: TextStyle(color: AppColors.error),
-        ),
-      ),
     );
   }
 
-  Widget _buildLazyRawRecordingsList({
+  void _appendLazyRawRecordingsRows({
+    required List<WidgetBuilder> rowBuilders,
     required AsyncValue<List<Map<String, dynamic>>> recordingsAsync,
     required String groupKey,
     required ApiService api,
     required AppLocalizations l10n,
   }) {
-    return recordingsAsync.when(
+    recordingsAsync.when(
       data: (recordings) {
         if (recordings.isEmpty) {
-          return Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Text(l10n.noRecordingsAvailable),
+          rowBuilders.add(
+            (_) => Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Text(l10n.noRecordingsAvailable),
+            ),
           );
+          return;
         }
 
         final visibleCount = _groupVisibleCounts[groupKey] ?? _groupPageSize;
@@ -536,23 +630,28 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
             ? _groupPageSize
             : remaining;
 
-        return Column(
-          children: [
-            if (recordingsAsync.isRefreshing)
-              LinearProgressIndicator(
-                minHeight: 2.5,
-                color: AppColors.primaryLight,
-                backgroundColor: Colors.transparent,
-              ),
-            ...displayed.map<Widget>((r) {
-              final d = Detection.fromJson(r);
-              final spectrogramUrl = api.getSpectrogramImageUrl(
-                d.extractedPath,
-              );
-              return _buildRecordingTile(d, spectrogramUrl, api);
-            }),
-            if (remaining > 0)
-              LoadMoreButton(
+        if (recordingsAsync.isRefreshing) {
+          rowBuilders.add(
+            (_) => LinearProgressIndicator(
+              minHeight: 2.5,
+              color: AppColors.primaryLight,
+              backgroundColor: Colors.transparent,
+            ),
+          );
+        }
+
+        for (final r in displayed) {
+          rowBuilders.add((_) {
+            final d = Detection.fromJson(r);
+            final spectrogramUrl = api.getSpectrogramImageUrl(d.extractedPath);
+            return _buildRecordingTile(d, spectrogramUrl, api);
+          });
+        }
+
+        if (remaining > 0) {
+          rowBuilders.add(
+            (_) => Center(
+              child: LoadMoreButton(
                 nextBatch: nextBatch,
                 displayedCount: displayed.length,
                 totalCount: recordings.length,
@@ -563,17 +662,24 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                   });
                 },
               ),
-          ],
+            ),
+          );
+        }
+      },
+      loading: () {
+        rowBuilders.add((_) => InlineLoadingIndicator(message: l10n.loading));
+      },
+      error: (e, _) {
+        rowBuilders.add(
+          (_) => Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              '${l10n.errorOccurred}: $e',
+              style: TextStyle(color: AppColors.error),
+            ),
+          ),
         );
       },
-      loading: () => InlineLoadingIndicator(message: l10n.loading),
-      error: (e, _) => Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Text(
-          '${l10n.errorOccurred}: $e',
-          style: TextStyle(color: AppColors.error),
-        ),
-      ),
     );
   }
 
@@ -625,18 +731,18 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                 );
               }
 
-              return ListView.builder(
-                padding: const EdgeInsets.only(bottom: 80),
-                itemCount: filteredSpecies.length,
-                itemBuilder: (context, index) {
-                  final species = filteredSpecies[index];
-                  final comName = species['Com_Name'] ?? l10n.unknown;
-                  final sciName = (species['Sci_Name'] ?? '').toString();
-                  final count = species['Count'] ?? 0;
-                  final groupKey = 'byspecies_$sciName';
+              final rowBuilders = <WidgetBuilder>[];
+              for (final species in filteredSpecies) {
+                final comName = species['Com_Name'] ?? l10n.unknown;
+                final sciName = (species['Sci_Name'] ?? '').toString();
+                final count = species['Count'] ?? 0;
+                final groupKey = 'byspecies_$sciName';
+                final isExpanded = _expandedGroups.contains(groupKey);
 
-                  return ExpansionTile(
-                    key: PageStorageKey(groupKey),
+                rowBuilders.add(
+                  (_) => _buildGroupHeader(
+                    groupKey: groupKey,
+                    isExpanded: isExpanded,
                     leading: Container(
                       width: 40,
                       height: 40,
@@ -666,24 +772,26 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                         color: AppColors.textHint,
                       ),
                     ),
-                    children: [
-                      // Usiamo un Consumer per caricare le registrazioni solo quando il tile viene espanso
-                      Consumer(
-                        builder: (context, ref, child) {
-                          final recordingsAsync = ref.watch(
-                            recordingsForSpeciesProvider(sciName),
-                          );
-                          return _buildLazyRawRecordingsList(
-                            recordingsAsync: recordingsAsync,
-                            groupKey: groupKey,
-                            api: api,
-                            l10n: l10n,
-                          );
-                        },
-                      ),
-                    ],
+                  ),
+                );
+
+                if (isExpanded) {
+                  final recordingsAsync = ref.watch(
+                    recordingsForSpeciesProvider(sciName),
                   );
-                },
+                  _appendLazyRawRecordingsRows(
+                    rowBuilders: rowBuilders,
+                    recordingsAsync: recordingsAsync,
+                    groupKey: groupKey,
+                    api: api,
+                    l10n: l10n,
+                  );
+                }
+              }
+
+              return _buildVirtualizedList(
+                controller: _bySpeciesScrollController,
+                rowBuilders: rowBuilders,
               );
             },
             loading: () => CenteredLoadingIndicator(
@@ -928,30 +1036,36 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                 );
               }
 
-              return ListView.builder(
-                padding: const EdgeInsets.only(bottom: 80),
-                itemCount: filteredSpecies.length,
-                itemBuilder: (context, index) {
-                  final species = filteredSpecies[index];
-                  final comName = species['Com_Name'] ?? l10n.unknown;
-                  final sciName = (species['Sci_Name'] ?? '').toString();
-                  final count = species['Count'] ?? 0;
-                  final groupKey =
-                      'byperiod_${fromDateStr}_${toDateStr}_${fromTimeStr}_${toTimeStr}_$sciName';
+              final rowBuilders = <WidgetBuilder>[];
+              for (final species in filteredSpecies) {
+                final comName = species['Com_Name'] ?? l10n.unknown;
+                final sciName = (species['Sci_Name'] ?? '').toString();
+                final count = species['Count'] ?? 0;
+                final groupKey =
+                    'byperiod_${fromDateStr}_${toDateStr}_${fromTimeStr}_${toTimeStr}_$sciName';
 
-                  return ExpansionTile(
-                    key: PageStorageKey(groupKey),
-                    initiallyExpanded:
-                        (_searchQuery.isNotEmpty &&
-                            (sciName.toLowerCase() ==
-                                    _searchQuery.toLowerCase() ||
-                                comName.toLowerCase() ==
-                                    _searchQuery.toLowerCase())) ||
-                        (_selectedSpecies != null &&
-                            (sciName.toLowerCase() ==
-                                    _selectedSpecies!.toLowerCase() ||
-                                comName.toLowerCase() ==
-                                    _selectedSpecies!.toLowerCase())),
+                final shouldAutoExpand =
+                    (_searchQuery.isNotEmpty &&
+                        (sciName.toLowerCase() == _searchQuery.toLowerCase() ||
+                            comName.toLowerCase() ==
+                                _searchQuery.toLowerCase())) ||
+                    (_selectedSpecies != null &&
+                        (sciName.toLowerCase() ==
+                                _selectedSpecies!.toLowerCase() ||
+                            comName.toLowerCase() ==
+                                _selectedSpecies!.toLowerCase()));
+                if (shouldAutoExpand &&
+                    !_autoExpandedPeriodKeys.contains(groupKey)) {
+                  _autoExpandedPeriodKeys.add(groupKey);
+                  _expandedGroups.add(groupKey);
+                }
+
+                final isExpanded = _expandedGroups.contains(groupKey);
+
+                rowBuilders.add(
+                  (_) => _buildGroupHeader(
+                    groupKey: groupKey,
+                    isExpanded: isExpanded,
                     leading: Container(
                       width: 40,
                       height: 40,
@@ -981,29 +1095,32 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                         color: AppColors.textHint,
                       ),
                     ),
-                    children: [
-                      Consumer(
-                        builder: (context, ref, child) {
-                          final recordingsAsync = ref.watch(
-                            recordingsForPeriodProvider((
-                              species: sciName,
-                              fromDate: fromDateStr,
-                              toDate: toDateStr,
-                              fromTime: fromTimeStr,
-                              toTime: toTimeStr,
-                            )),
-                          );
-                          return _buildLazyRawRecordingsList(
-                            recordingsAsync: recordingsAsync,
-                            groupKey: groupKey,
-                            api: api,
-                            l10n: l10n,
-                          );
-                        },
-                      ),
-                    ],
+                  ),
+                );
+
+                if (isExpanded) {
+                  final recordingsAsync = ref.watch(
+                    recordingsForPeriodProvider((
+                      species: sciName,
+                      fromDate: fromDateStr,
+                      toDate: toDateStr,
+                      fromTime: fromTimeStr,
+                      toTime: toTimeStr,
+                    )),
                   );
-                },
+                  _appendLazyRawRecordingsRows(
+                    rowBuilders: rowBuilders,
+                    recordingsAsync: recordingsAsync,
+                    groupKey: groupKey,
+                    api: api,
+                    l10n: l10n,
+                  );
+                }
+              }
+
+              return _buildVirtualizedList(
+                controller: _byPeriodScrollController,
+                rowBuilders: rowBuilders,
               );
             },
             loading: () => CenteredLoadingIndicator(
