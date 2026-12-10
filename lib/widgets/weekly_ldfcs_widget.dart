@@ -6,6 +6,7 @@ import '../config/theme.dart';
 import '../config/api_config.dart';
 import '../l10n/app_localizations.dart';
 import '../screens/charts/report_content_view.dart';
+import 'progressive_loader.dart';
 
 class WeeklyLdfcsScrollBehavior extends MaterialScrollBehavior {
   @override
@@ -39,7 +40,19 @@ class WeeklyLdfcsWidget extends StatefulWidget {
 }
 
 class _WeeklyLdfcsWidgetState extends State<WeeklyLdfcsWidget> {
+  static const int _pageSize = 7;
   final ScrollController _scrollController = ScrollController();
+  int _visibleCount = _pageSize;
+
+  @override
+  void didUpdateWidget(covariant WeeklyLdfcsWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.dailyTrend != widget.dailyTrend ||
+        oldWidget.type != widget.type ||
+        oldWidget.reportType != widget.reportType) {
+      _visibleCount = _pageSize;
+    }
+  }
 
   @override
   void dispose() {
@@ -73,6 +86,12 @@ class _WeeklyLdfcsWidgetState extends State<WeeklyLdfcsWidget> {
 
     // If no days have charts, hide the entire widget
     if (availableDays.isEmpty) return const SizedBox.shrink();
+
+    final displayedDays = availableDays.length > _visibleCount
+        ? availableDays.sublist(0, _visibleCount)
+        : availableDays;
+    final remaining = availableDays.length - displayedDays.length;
+    final nextBatch = remaining > _pageSize ? _pageSize : remaining;
 
     return Container(
       width: double.infinity,
@@ -113,23 +132,36 @@ class _WeeklyLdfcsWidgetState extends State<WeeklyLdfcsWidget> {
                   scrollDirection: Axis.horizontal,
                   child: Center(
                     child: Padding(
-                      padding: const EdgeInsets.only(
+                      padding: EdgeInsets.only(
                         left: 20,
                         right: 20,
-                        bottom: 20,
+                        bottom: remaining > 0 ? 8 : 20,
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
-                        children:
-                            availableDays
-                                .map((day) => _buildDayRow(context, day))
-                                .toList(),
+                        children: displayedDays
+                            .map((day) => _buildDayRow(context, day))
+                            .toList(),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
+            if (remaining > 0)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: LoadMoreButton(
+                  nextBatch: nextBatch,
+                  displayedCount: displayedDays.length,
+                  totalCount: availableDays.length,
+                  onPressed: () {
+                    setState(() {
+                      _visibleCount += _pageSize;
+                    });
+                  },
+                ),
+              ),
           ],
         ),
       ),
@@ -183,18 +215,45 @@ class _WeeklyLdfcsWidgetState extends State<WeeklyLdfcsWidget> {
               child: CachedNetworkImage(
                 imageUrl: imageUrl,
                 fit: BoxFit.fitHeight,
-                placeholder:
-                    (context, url) => Container(
-                      width: 500,
-                      height: widget.height,
-                      color: AppColors.cardElevated,
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primaryLight,
-                          strokeWidth: 2,
+                placeholder: (context, url) => Container(
+                  width: 500,
+                  height: widget.height,
+                  color: AppColors.cardElevated,
+                  child: Column(
+                    children: [
+                      LinearProgressIndicator(
+                        minHeight: 2.5,
+                        color: AppColors.primaryLight,
+                        backgroundColor: Colors.transparent,
+                      ),
+                      Expanded(
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  color: AppColors.primaryLight,
+                                  strokeWidth: 2,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Text(
+                                '${AppLocalizations.of(context)!.loading} ($dateStr)',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
+                    ],
+                  ),
+                ),
                 errorWidget:
                     (context, url, error) => Container(
                       width: 500,

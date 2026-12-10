@@ -84,11 +84,25 @@ class _DailyChartTab extends ConsumerStatefulWidget {
 
 class _DailyChartTabState extends ConsumerState<_DailyChartTab> {
   late DateTime _selectedDate;
+  late Future<Map<String, dynamic>> _reportFuture;
 
   @override
   void initState() {
     super.initState();
     _selectedDate = DateTime.now();
+    _reportFuture = _loadReport(_selectedDate);
+  }
+
+  Future<Map<String, dynamic>> _loadReport(DateTime date) {
+    final dateStr = DateFormat('yyyy-MM-dd').format(date);
+    return ref.read(apiServiceProvider).getDailyReport(date: dateStr);
+  }
+
+  void _updateDate(DateTime newDate) {
+    setState(() {
+      _selectedDate = newDate;
+      _reportFuture = _loadReport(newDate);
+    });
   }
 
   @override
@@ -108,11 +122,7 @@ class _DailyChartTabState extends ConsumerState<_DailyChartTab> {
                 icon: Icon(Icons.chevron_left, color: AppColors.primaryLight),
                 tooltip: AppLocalizations.of(context)!.tooltipPreviousDay,
                 onPressed: () {
-                  setState(
-                    () => _selectedDate = _selectedDate.subtract(
-                      const Duration(days: 1),
-                    ),
-                  );
+                  _updateDate(_selectedDate.subtract(const Duration(days: 1)));
                 },
               ),
               GestureDetector(
@@ -154,11 +164,7 @@ class _DailyChartTabState extends ConsumerState<_DailyChartTab> {
                 tooltip: AppLocalizations.of(context)!.tooltipNextDay,
                 onPressed: _selectedDate.isBefore(DateTime.now())
                     ? () {
-                        setState(
-                          () => _selectedDate = _selectedDate.add(
-                            const Duration(days: 1),
-                          ),
-                        );
+                        _updateDate(_selectedDate.add(const Duration(days: 1)));
                       }
                     : null,
               ),
@@ -167,7 +173,7 @@ class _DailyChartTabState extends ConsumerState<_DailyChartTab> {
         ),
         // Chart / Report
         ReportContentView(
-          future: ref.read(apiServiceProvider).getDailyReport(date: dateStr),
+          future: _reportFuture,
           reportTitle: AppLocalizations.of(context)!.daily,
           reportIcon: Icons.today,
           fromDate: dateStr,
@@ -176,18 +182,10 @@ class _DailyChartTabState extends ConsumerState<_DailyChartTab> {
           onHorizontalDragEnd: (details) {
             if (details.primaryVelocity != null) {
               if (details.primaryVelocity! > 0) {
-                setState(
-                  () => _selectedDate = _selectedDate.subtract(
-                    const Duration(days: 1),
-                  ),
-                );
+                _updateDate(_selectedDate.subtract(const Duration(days: 1)));
               } else if (details.primaryVelocity! < 0 &&
                   _selectedDate.isBefore(DateTime.now())) {
-                setState(
-                  () => _selectedDate = _selectedDate.add(
-                    const Duration(days: 1),
-                  ),
-                );
+                _updateDate(_selectedDate.add(const Duration(days: 1)));
               }
             }
           },
@@ -217,7 +215,7 @@ class _DailyChartTabState extends ConsumerState<_DailyChartTab> {
       },
     );
     if (picked != null) {
-      setState(() => _selectedDate = picked);
+      _updateDate(picked);
     }
   }
 }
@@ -231,17 +229,29 @@ class _WeeklyChartTab extends ConsumerStatefulWidget {
 
 class _WeeklyChartTabState extends ConsumerState<_WeeklyChartTab> {
   late DateTime _selectedWeeklyDate;
+  late Future<Map<String, dynamic>> _reportFuture;
 
   @override
   void initState() {
     super.initState();
     _selectedWeeklyDate = DateTime.now();
+    _reportFuture = _loadReport(_selectedWeeklyDate);
+  }
+
+  Future<Map<String, dynamic>> _loadReport(DateTime date) {
+    final dateStr = DateFormat('yyyy-MM-dd').format(date);
+    return ref.read(apiServiceProvider).getWeeklyReport(date: dateStr);
+  }
+
+  void _updateWeeklyDate(DateTime newDate) {
+    setState(() {
+      _selectedWeeklyDate = newDate;
+      _reportFuture = _loadReport(newDate);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final api = ref.watch(apiServiceProvider);
-    final dateStr = DateFormat('yyyy-MM-dd').format(_selectedWeeklyDate);
     final monday = _selectedWeeklyDate.subtract(
       Duration(days: _selectedWeeklyDate.weekday - 1),
     );
@@ -263,10 +273,8 @@ class _WeeklyChartTabState extends ConsumerState<_WeeklyChartTab> {
               IconButton(
                 icon: Icon(Icons.chevron_left, color: AppColors.primaryLight),
                 onPressed: () {
-                  setState(
-                    () => _selectedWeeklyDate = _selectedWeeklyDate.subtract(
-                      const Duration(days: 7),
-                    ),
+                  _updateWeeklyDate(
+                    _selectedWeeklyDate.subtract(const Duration(days: 7)),
                   );
                 },
               ),
@@ -340,10 +348,8 @@ class _WeeklyChartTabState extends ConsumerState<_WeeklyChartTab> {
                         .isAfter(DateTime.now())
                     ? null
                     : () {
-                        setState(
-                          () => _selectedWeeklyDate = _selectedWeeklyDate.add(
-                            const Duration(days: 7),
-                          ),
+                        _updateWeeklyDate(
+                          _selectedWeeklyDate.add(const Duration(days: 7)),
                         );
                       },
               ),
@@ -352,7 +358,7 @@ class _WeeklyChartTabState extends ConsumerState<_WeeklyChartTab> {
         ),
         // Chart / Report
         ReportContentView(
-          future: api.getWeeklyReport(date: dateStr),
+          future: _reportFuture,
           reportTitle: AppLocalizations.of(context)!.weeklyReport,
           reportIcon: Icons.assessment,
           fromDate: fromStr,
@@ -361,19 +367,15 @@ class _WeeklyChartTabState extends ConsumerState<_WeeklyChartTab> {
           onHorizontalDragEnd: (details) {
             if (details.primaryVelocity != null) {
               if (details.primaryVelocity! > 0) {
-                setState(
-                  () => _selectedWeeklyDate = _selectedWeeklyDate.subtract(
-                    const Duration(days: 7),
-                  ),
+                _updateWeeklyDate(
+                  _selectedWeeklyDate.subtract(const Duration(days: 7)),
                 );
               } else if (details.primaryVelocity! < 0 &&
                   !_selectedWeeklyDate
                       .add(const Duration(days: 7))
                       .isAfter(DateTime.now())) {
-                setState(
-                  () => _selectedWeeklyDate = _selectedWeeklyDate.add(
-                    const Duration(days: 7),
-                  ),
+                _updateWeeklyDate(
+                  _selectedWeeklyDate.add(const Duration(days: 7)),
                 );
               }
             }
@@ -404,7 +406,7 @@ class _WeeklyChartTabState extends ConsumerState<_WeeklyChartTab> {
       },
     );
     if (picked != null) {
-      setState(() => _selectedWeeklyDate = picked);
+      _updateWeeklyDate(picked);
     }
   }
 }
@@ -418,17 +420,29 @@ class _MonthlyChartTab extends ConsumerStatefulWidget {
 
 class _MonthlyChartTabState extends ConsumerState<_MonthlyChartTab> {
   late DateTime _selectedMonthlyDate;
+  late Future<Map<String, dynamic>> _reportFuture;
 
   @override
   void initState() {
     super.initState();
     _selectedMonthlyDate = DateTime.now();
+    _reportFuture = _loadReport(_selectedMonthlyDate);
+  }
+
+  Future<Map<String, dynamic>> _loadReport(DateTime date) {
+    final dateStr = DateFormat('yyyy-MM-dd').format(date);
+    return ref.read(apiServiceProvider).getMonthlyReport(date: dateStr);
+  }
+
+  void _updateMonthlyDate(DateTime newDate) {
+    setState(() {
+      _selectedMonthlyDate = newDate;
+      _reportFuture = _loadReport(newDate);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final api = ref.watch(apiServiceProvider);
-    final dateStr = DateFormat('yyyy-MM-dd').format(_selectedMonthlyDate);
     final firstDay = DateTime(
       _selectedMonthlyDate.year,
       _selectedMonthlyDate.month,
@@ -454,8 +468,8 @@ class _MonthlyChartTabState extends ConsumerState<_MonthlyChartTab> {
               IconButton(
                 icon: Icon(Icons.chevron_left, color: AppColors.primaryLight),
                 onPressed: () {
-                  setState(
-                    () => _selectedMonthlyDate = DateTime(
+                  _updateMonthlyDate(
+                    DateTime(
                       _selectedMonthlyDate.year,
                       _selectedMonthlyDate.month - 1,
                       _selectedMonthlyDate.day,
@@ -507,8 +521,8 @@ class _MonthlyChartTabState extends ConsumerState<_MonthlyChartTab> {
                     ).isAfter(DateTime.now())
                     ? null
                     : () {
-                        setState(
-                          () => _selectedMonthlyDate = DateTime(
+                        _updateMonthlyDate(
+                          DateTime(
                             _selectedMonthlyDate.year,
                             _selectedMonthlyDate.month + 1,
                             _selectedMonthlyDate.day,
@@ -521,7 +535,7 @@ class _MonthlyChartTabState extends ConsumerState<_MonthlyChartTab> {
         ),
         // Chart / Report
         ReportContentView(
-          future: api.getMonthlyReport(date: dateStr),
+          future: _reportFuture,
           reportTitle: AppLocalizations.of(context)!.monthlyReport,
           reportIcon: Icons.event,
           fromDate: fromStr,
@@ -530,8 +544,8 @@ class _MonthlyChartTabState extends ConsumerState<_MonthlyChartTab> {
           onHorizontalDragEnd: (details) {
             if (details.primaryVelocity != null) {
               if (details.primaryVelocity! > 0) {
-                setState(
-                  () => _selectedMonthlyDate = DateTime(
+                _updateMonthlyDate(
+                  DateTime(
                     _selectedMonthlyDate.year,
                     _selectedMonthlyDate.month - 1,
                     _selectedMonthlyDate.day,
@@ -543,8 +557,8 @@ class _MonthlyChartTabState extends ConsumerState<_MonthlyChartTab> {
                     _selectedMonthlyDate.month + 1,
                     1,
                   ).isAfter(DateTime.now())) {
-                setState(
-                  () => _selectedMonthlyDate = DateTime(
+                _updateMonthlyDate(
+                  DateTime(
                     _selectedMonthlyDate.year,
                     _selectedMonthlyDate.month + 1,
                     _selectedMonthlyDate.day,
@@ -666,7 +680,7 @@ class _MonthlyChartTabState extends ConsumerState<_MonthlyChartTab> {
     );
 
     if (picked != null) {
-      setState(() => _selectedMonthlyDate = picked);
+      _updateMonthlyDate(picked);
     }
   }
 }

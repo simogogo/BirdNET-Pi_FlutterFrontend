@@ -18,6 +18,7 @@ import '../../providers/detections_provider.dart';
 import '../../services/api_service.dart';
 import 'trends_heatmap_widget.dart';
 import '../../widgets/timeline_chart_widget.dart';
+import '../../widgets/progressive_loader.dart';
 
 class TrendsScreen extends ConsumerStatefulWidget {
   const TrendsScreen({super.key});
@@ -48,6 +49,18 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
   @override
   Widget build(BuildContext context) {
     final allSpeciesAsync = ref.watch(allSpeciesProvider);
+    final trendsAsync = _appliedSpecies != null
+        ? ref.watch(
+            trendsDataProvider((
+              species: _appliedSpecies!,
+              startDate: DateFormat('yyyy-MM-dd').format(_appliedFromDate!),
+              endDate: DateFormat('yyyy-MM-dd').format(_appliedToDate!),
+            )),
+          )
+        : null;
+    final isTrendsLoading =
+        trendsAsync != null &&
+        (trendsAsync.isLoading || trendsAsync.isRefreshing);
 
     return Scaffold(
       appBar: AppBar(
@@ -62,10 +75,11 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
       body: Column(
         children: [
           _buildFiltersPanel(context, allSpeciesAsync),
+          TopProgressBar(isLoading: isTrendsLoading),
           Expanded(
-            child: _appliedSpecies == null
+            child: trendsAsync == null
                 ? _buildEmptyState()
-                : _buildTrendsContent(ref),
+                : _buildTrendsContent(trendsAsync),
           ),
         ],
       ),
@@ -367,16 +381,9 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
     );
   }
 
-  Widget _buildTrendsContent(WidgetRef ref) {
+  Widget _buildTrendsContent(AsyncValue<Map<String, dynamic>> trendsAsync) {
     if (_appliedSpecies == null) return _buildEmptyState();
-
-    final trendsAsync = ref.watch(
-      trendsDataProvider((
-        species: _appliedSpecies!,
-        startDate: DateFormat('yyyy-MM-dd').format(_appliedFromDate!),
-        endDate: DateFormat('yyyy-MM-dd').format(_appliedToDate!),
-      )),
-    );
+    final l10n = AppLocalizations.of(context)!;
 
     return trendsAsync.when(
       data: (data) {
@@ -389,7 +396,10 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
         final dailyHourly = List<dynamic>.from(data['daily_hourly'] ?? []);
         final sunInfo = List<dynamic>.from(data['sun_info'] ?? []);
 
-        return LayoutBuilder(
+        return AnimatedOpacity(
+          opacity: trendsAsync.isRefreshing ? 0.55 : 1.0,
+          duration: const Duration(milliseconds: 180),
+          child: LayoutBuilder(
           builder: (context, constraints) {
             final isDesktop = constraints.maxWidth > 800;
 
@@ -552,10 +562,11 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
               ),
             );
           },
+        ),
         );
       },
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, __) => Center(child: Text(AppLocalizations.of(context)!.errorMsgSimple(e.toString()))),
+      loading: () => CenteredLoadingIndicator(message: l10n.loading),
+      error: (e, __) => Center(child: Text(l10n.errorMsgSimple(e.toString()))),
     );
   }
 

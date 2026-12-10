@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../stats/trends_heatmap_widget.dart';
 import '../../widgets/weekly_ldfcs_widget.dart';
 import '../../widgets/report_insights_widgets.dart';
+import '../../widgets/progressive_loader.dart';
 
 enum ReportType { daily, weekly, monthly }
 
@@ -40,34 +41,70 @@ class ReportContentView extends StatefulWidget {
 class _ReportContentViewState extends State<ReportContentView> {
   bool _showTemp = false;
   bool _showWind = false;
+  late String _cacheBuster;
+
+  @override
+  void initState() {
+    super.initState();
+    _cacheBuster = DateTime.now().millisecondsSinceEpoch.toString();
+  }
+
+  @override
+  void didUpdateWidget(covariant ReportContentView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.future != widget.future) {
+      _cacheBuster = DateTime.now().millisecondsSinceEpoch.toString();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Expanded(
       child: GestureDetector(
         onHorizontalDragEnd: widget.onHorizontalDragEnd,
         child: FutureBuilder<Map<String, dynamic>>(
           future: widget.future,
           builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Center(
-                child: CircularProgressIndicator(color: AppColors.primaryLight),
+            final isWaiting =
+                snapshot.connectionState == ConnectionState.waiting;
+
+            if (isWaiting && !snapshot.hasData) {
+              return Column(
+                children: [
+                  const TopProgressBar(isLoading: true),
+                  Expanded(
+                    child: CenteredLoadingIndicator(message: l10n.loading),
+                  ),
+                ],
               );
             }
 
-            if (snapshot.hasError) {
-              return Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.error_outline, color: AppColors.error, size: 48),
-                    SizedBox(height: 12),
-                    Text(
-                      '${AppLocalizations.of(context)!.errorOccurred}: ${snapshot.error}',
-                      style: TextStyle(color: AppColors.error),
+            if (snapshot.hasError && !isWaiting) {
+              return Column(
+                children: [
+                  const TopProgressBar(isLoading: false),
+                  Expanded(
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.error_outline,
+                            color: AppColors.error,
+                            size: 48,
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            '${l10n.errorOccurred}: ${snapshot.error}',
+                            style: TextStyle(color: AppColors.error),
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               );
             }
 
@@ -76,15 +113,20 @@ class _ReportContentViewState extends State<ReportContentView> {
             final hourlyCounts = List<dynamic>.from(
               data['species_hourly_counts'] ?? [],
             );
-            final cacheBuster = DateTime.now().millisecondsSinceEpoch
-                .toString();
-            final l10n = AppLocalizations.of(context)!;
+            final cacheBuster = _cacheBuster;
 
-            return SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+            return Column(
+              children: [
+                TopProgressBar(isLoading: isWaiting),
+                Expanded(
+                  child: AnimatedOpacity(
+                    opacity: isWaiting ? 0.55 : 1.0,
+                    duration: const Duration(milliseconds: 180),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                   // Header card
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -464,8 +506,12 @@ class _ReportContentViewState extends State<ReportContentView> {
                         ),
                       ],
                     ),
-                ],
-              ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             );
           },
         ),

@@ -7,6 +7,7 @@ import '../../config/theme.dart';
 import '../../services/api_service.dart';
 import '../../widgets/app_shell.dart';
 import '../../widgets/auth_lock_icon.dart';
+import '../../widgets/progressive_loader.dart';
 
 class TopSpeciesScreen extends ConsumerStatefulWidget {
   const TopSpeciesScreen({super.key});
@@ -51,19 +52,19 @@ class _TopSpeciesScreenState extends ConsumerState<TopSpeciesScreen> {
             ? '${_toTime!.hour.toString().padLeft(2, '0')}:${_toTime!.minute.toString().padLeft(2, '0')}'
             : null,
       );
+      if (!mounted) return;
       setState(() {
         _speciesData = data;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() => _isLoading = false);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${AppLocalizations.of(context)!.errorOccurred}: $e'),
-          ),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${AppLocalizations.of(context)!.errorOccurred}: $e'),
+        ),
+      );
     }
   }
 
@@ -83,13 +84,10 @@ class _TopSpeciesScreenState extends ConsumerState<TopSpeciesScreen> {
       body: Column(
         children: [
           _buildFilters(l10n),
+          TopProgressBar(isLoading: _isLoading),
           Expanded(
-            child: _isLoading
-                ? Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primaryLight,
-                    ),
-                  )
+            child: _isLoading && _speciesData.isEmpty
+                ? CenteredLoadingIndicator(message: l10n.loadingSpecies)
                 : _speciesData.isEmpty
                 ? Center(
                     child: Text(
@@ -97,7 +95,11 @@ class _TopSpeciesScreenState extends ConsumerState<TopSpeciesScreen> {
                       style: TextStyle(color: AppColors.textHint),
                     ),
                   )
-                : _buildChart(),
+                : AnimatedOpacity(
+                    opacity: _isLoading ? 0.55 : 1.0,
+                    duration: const Duration(milliseconds: 180),
+                    child: _buildChart(),
+                  ),
           ),
         ],
       ),

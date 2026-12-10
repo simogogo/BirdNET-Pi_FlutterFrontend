@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import '../../l10n/app_localizations.dart';
 import '../../config/theme.dart';
 import '../../providers/detections_provider.dart';
@@ -13,6 +12,7 @@ import '../../widgets/app_shell.dart';
 import '../../widgets/auth_lock_icon.dart';
 import '../../widgets/confidence_badge.dart';
 import '../../widgets/detection_detail_sheet.dart';
+import '../../widgets/progressive_loader.dart';
 
 class RecordingsScreen extends ConsumerStatefulWidget {
   final int? initialTab;
@@ -61,6 +61,8 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
   double _minConfidence = 0.0;
   bool _isGroupByTime = false;
   bool _isPeriodFilterOpen = true;
+  static const int _groupPageSize = 30;
+  final Map<String, int> _groupVisibleCounts = {};
 
   @override
   void initState() {
@@ -167,6 +169,15 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
   Widget _buildByDateTab() {
     final dateStr = DateFormat('yyyy-MM-dd').format(_selectedDate);
     final api = ref.watch(apiServiceProvider);
+    final l10n = AppLocalizations.of(context)!;
+    final summaryAsync = ref.watch(
+      dateDetectionsSummaryProvider((
+        date: dateStr,
+        minConfidence: _minConfidence,
+      )),
+    );
+    final isSummaryLoading =
+        summaryAsync.isLoading || summaryAsync.isRefreshing;
 
     return Column(
       children: [
@@ -275,15 +286,9 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
             ],
           ),
         ),
+        TopProgressBar(isLoading: isSummaryLoading),
         Expanded(
-          child: ref
-              .watch(
-                dateDetectionsSummaryProvider((
-                  date: dateStr,
-                  minConfidence: _minConfidence,
-                )),
-              )
-              .when(
+          child: summaryAsync.when(
                 data: (summary) {
                   final total = (summary['total'] as num?)?.toInt() ?? 0;
                   final speciesList = List<Map<String, dynamic>>.from(
@@ -306,7 +311,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                           ),
                           SizedBox(height: 12),
                           Text(
-                            AppLocalizations.of(context)!.noRecordings,
+                            l10n.noRecordings,
                             style: TextStyle(color: AppColors.textSecondary),
                           ),
                         ],
@@ -322,9 +327,10 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                         final item = hoursList[index];
                         final hour = (item['hour'] ?? '00').toString();
                         final count = (item['count'] as num?)?.toInt() ?? 0;
+                        final groupKey = 'bydate_hour_${dateStr}_$hour';
 
                         return ExpansionTile(
-                          key: PageStorageKey('bydate_hour_${dateStr}_$hour'),
+                          key: PageStorageKey(groupKey),
                           leading: Icon(
                             Icons.schedule,
                             color: AppColors.primaryLight,
@@ -337,9 +343,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                AppLocalizations.of(
-                                  context,
-                                )!.detectionsCount(count),
+                                l10n.detectionsCount(count),
                                 style: TextStyle(
                                   color: AppColors.textHint,
                                   fontSize: 13,
@@ -359,31 +363,12 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                                     minConfidence: _minConfidence,
                                   )),
                                 );
-                                return detsAsync.when(
-                                  data: (hourDetections) => Column(
-                                    children: hourDetections
-                                        .map(
-                                          (d) => _buildDismissibleRecording(
-                                            d,
-                                            api,
-                                            dateStr,
-                                          ),
-                                        )
-                                        .toList(),
-                                  ),
-                                  loading: () => Padding(
-                                    padding: const EdgeInsets.all(16),
-                                    child: CircularProgressIndicator(
-                                      color: AppColors.primaryLight,
-                                    ),
-                                  ),
-                                  error: (e, _) => Padding(
-                                    padding: const EdgeInsets.all(16),
-                                    child: Text(
-                                      '${AppLocalizations.of(context)!.errorOccurred}: $e',
-                                      style: TextStyle(color: AppColors.error),
-                                    ),
-                                  ),
+                                return _buildLazyDetectionsList(
+                                  detsAsync: detsAsync,
+                                  groupKey: groupKey,
+                                  api: api,
+                                  dateStr: dateStr,
+                                  l10n: l10n,
                                 );
                               },
                             ),
@@ -398,14 +383,13 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                       itemBuilder: (context, index) {
                         final item = speciesList[index];
                         final speciesName =
-                            (item['Com_Name'] ??
-                                    AppLocalizations.of(context)!.unknown)
-                                .toString();
+                            (item['Com_Name'] ?? l10n.unknown).toString();
                         final sciName = (item['Sci_Name'] ?? '').toString();
                         final count = (item['count'] as num?)?.toInt() ?? 0;
+                        final groupKey = 'bydate_sp_${dateStr}_$sciName';
 
                         return ExpansionTile(
-                          key: PageStorageKey('bydate_sp_${dateStr}_$sciName'),
+                          key: PageStorageKey(groupKey),
                           leading: Container(
                             width: 40,
                             height: 40,
@@ -445,31 +429,12 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                                     minConfidence: _minConfidence,
                                   )),
                                 );
-                                return detsAsync.when(
-                                  data: (speciesDetections) => Column(
-                                    children: speciesDetections
-                                        .map(
-                                          (d) => _buildDismissibleRecording(
-                                            d,
-                                            api,
-                                            dateStr,
-                                          ),
-                                        )
-                                        .toList(),
-                                  ),
-                                  loading: () => Padding(
-                                    padding: const EdgeInsets.all(16),
-                                    child: CircularProgressIndicator(
-                                      color: AppColors.primaryLight,
-                                    ),
-                                  ),
-                                  error: (e, _) => Padding(
-                                    padding: const EdgeInsets.all(16),
-                                    child: Text(
-                                      '${AppLocalizations.of(context)!.errorOccurred}: $e',
-                                      style: TextStyle(color: AppColors.error),
-                                    ),
-                                  ),
+                                return _buildLazyDetectionsList(
+                                  detsAsync: detsAsync,
+                                  groupKey: groupKey,
+                                  api: api,
+                                  dateStr: dateStr,
+                                  l10n: l10n,
                                 );
                               },
                             ),
@@ -479,14 +444,12 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                     );
                   }
                 },
-                loading: () => Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.primaryLight,
-                  ),
+                loading: () => CenteredLoadingIndicator(
+                  message: _isGroupByTime ? l10n.loading : l10n.loadingSpecies,
                 ),
                 error: (e, _) => Center(
                   child: Text(
-                    '${AppLocalizations.of(context)!.errorOccurred}: $e',
+                    '${l10n.errorOccurred}: $e',
                     style: TextStyle(color: AppColors.error),
                   ),
                 ),
@@ -496,9 +459,130 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
     );
   }
 
+  Widget _buildLazyDetectionsList({
+    required AsyncValue<List<Detection>> detsAsync,
+    required String groupKey,
+    required ApiService api,
+    required String dateStr,
+    required AppLocalizations l10n,
+  }) {
+    return detsAsync.when(
+      data: (detections) {
+        final visibleCount = _groupVisibleCounts[groupKey] ?? _groupPageSize;
+        final displayed = detections.length > visibleCount
+            ? detections.sublist(0, visibleCount)
+            : detections;
+        final remaining = detections.length - displayed.length;
+        final nextBatch = remaining > _groupPageSize
+            ? _groupPageSize
+            : remaining;
+
+        return Column(
+          children: [
+            if (detsAsync.isRefreshing)
+              LinearProgressIndicator(
+                minHeight: 2.5,
+                color: AppColors.primaryLight,
+                backgroundColor: Colors.transparent,
+              ),
+            ...displayed.map((d) => _buildDismissibleRecording(d, api, dateStr)),
+            if (remaining > 0)
+              LoadMoreButton(
+                nextBatch: nextBatch,
+                displayedCount: displayed.length,
+                totalCount: detections.length,
+                onPressed: () {
+                  setState(() {
+                    _groupVisibleCounts[groupKey] =
+                        visibleCount + _groupPageSize;
+                  });
+                },
+              ),
+          ],
+        );
+      },
+      loading: () => InlineLoadingIndicator(message: l10n.loading),
+      error: (e, _) => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          '${l10n.errorOccurred}: $e',
+          style: TextStyle(color: AppColors.error),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLazyRawRecordingsList({
+    required AsyncValue<List<Map<String, dynamic>>> recordingsAsync,
+    required String groupKey,
+    required ApiService api,
+    required AppLocalizations l10n,
+  }) {
+    return recordingsAsync.when(
+      data: (recordings) {
+        if (recordings.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(l10n.noRecordingsAvailable),
+          );
+        }
+
+        final visibleCount = _groupVisibleCounts[groupKey] ?? _groupPageSize;
+        final displayed = recordings.length > visibleCount
+            ? recordings.sublist(0, visibleCount)
+            : recordings;
+        final remaining = recordings.length - displayed.length;
+        final nextBatch = remaining > _groupPageSize
+            ? _groupPageSize
+            : remaining;
+
+        return Column(
+          children: [
+            if (recordingsAsync.isRefreshing)
+              LinearProgressIndicator(
+                minHeight: 2.5,
+                color: AppColors.primaryLight,
+                backgroundColor: Colors.transparent,
+              ),
+            ...displayed.map<Widget>((r) {
+              final d = Detection.fromJson(r);
+              final spectrogramUrl = api.getSpectrogramImageUrl(
+                d.extractedPath,
+              );
+              return _buildRecordingTile(d, spectrogramUrl, api);
+            }),
+            if (remaining > 0)
+              LoadMoreButton(
+                nextBatch: nextBatch,
+                displayedCount: displayed.length,
+                totalCount: recordings.length,
+                onPressed: () {
+                  setState(() {
+                    _groupVisibleCounts[groupKey] =
+                        visibleCount + _groupPageSize;
+                  });
+                },
+              ),
+          ],
+        );
+      },
+      loading: () => InlineLoadingIndicator(message: l10n.loading),
+      error: (e, _) => Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Text(
+          '${l10n.errorOccurred}: $e',
+          style: TextStyle(color: AppColors.error),
+        ),
+      ),
+    );
+  }
+
   Widget _buildBySpeciesTab() {
     final speciesAsync = ref.watch(allSpeciesProvider);
     final api = ref.watch(apiServiceProvider);
+    final l10n = AppLocalizations.of(context)!;
+    final isSpeciesLoading =
+        speciesAsync.isLoading || speciesAsync.isRefreshing;
 
     return Column(
       children: [
@@ -507,7 +591,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
           padding: EdgeInsets.all(16),
           child: TextField(
             decoration: InputDecoration(
-              hintText: AppLocalizations.of(context)!.searchSpecies,
+              hintText: l10n.searchSpecies,
               prefixIcon: Icon(Icons.search, color: AppColors.textHint),
               suffixIcon: _searchQuery.isNotEmpty
                   ? IconButton(
@@ -519,6 +603,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
             onChanged: (v) => setState(() => _searchQuery = v),
           ),
         ),
+        TopProgressBar(isLoading: isSpeciesLoading),
         Expanded(
           child: speciesAsync.when(
             data: (allSpecies) {
@@ -536,7 +621,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
 
               if (filteredSpecies.isEmpty) {
                 return Center(
-                  child: Text(AppLocalizations.of(context)!.noSpeciesFound),
+                  child: Text(l10n.noSpeciesFound),
                 );
               }
 
@@ -545,13 +630,13 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                 itemCount: filteredSpecies.length,
                 itemBuilder: (context, index) {
                   final species = filteredSpecies[index];
-                  final comName =
-                      species['Com_Name'] ??
-                      AppLocalizations.of(context)!.unknown;
-                  final sciName = species['Sci_Name'] ?? '';
+                  final comName = species['Com_Name'] ?? l10n.unknown;
+                  final sciName = (species['Sci_Name'] ?? '').toString();
                   final count = species['Count'] ?? 0;
+                  final groupKey = 'byspecies_$sciName';
 
                   return ExpansionTile(
+                    key: PageStorageKey(groupKey),
                     leading: Container(
                       width: 40,
                       height: 40,
@@ -588,45 +673,11 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                           final recordingsAsync = ref.watch(
                             recordingsForSpeciesProvider(sciName),
                           );
-
-                          return recordingsAsync.when(
-                            data: (recordings) {
-                              if (recordings.isEmpty) {
-                                return Padding(
-                                  padding: const EdgeInsets.all(16.0),
-                                  child: Text(
-                                    AppLocalizations.of(
-                                      context,
-                                    )!.noRecordingsAvailable,
-                                  ),
-                                );
-                              }
-
-                              return Column(
-                                children: recordings.map<Widget>((r) {
-                                  final d = Detection.fromJson(r);
-                                  final spectrogramUrl = api
-                                      .getSpectrogramImageUrl(d.extractedPath);
-                                  return _buildRecordingTile(
-                                    d,
-                                    spectrogramUrl,
-                                    api,
-                                  );
-                                }).toList(),
-                              );
-                            },
-                            loading: () => Padding(
-                              padding: EdgeInsets.all(16.0),
-                              child: CircularProgressIndicator(
-                                color: AppColors.primaryLight,
-                              ),
-                            ),
-                            error: (e, _) => Padding(
-                              padding: const EdgeInsets.all(16.0),
-                              child: Text(
-                                '${AppLocalizations.of(context)!.errorOccurred}: $e',
-                              ),
-                            ),
+                          return _buildLazyRawRecordingsList(
+                            recordingsAsync: recordingsAsync,
+                            groupKey: groupKey,
+                            api: api,
+                            l10n: l10n,
                           );
                         },
                       ),
@@ -635,11 +686,14 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                 },
               );
             },
-            loading: () => Center(
-              child: CircularProgressIndicator(color: AppColors.primaryLight),
+            loading: () => CenteredLoadingIndicator(
+              message: l10n.loadingSpecies,
             ),
             error: (e, _) => Center(
-              child: Text('${AppLocalizations.of(context)!.errorOccurred}: $e'),
+              child: Text(
+                '${l10n.errorOccurred}: $e',
+                style: TextStyle(color: AppColors.error),
+              ),
             ),
           ),
         ),
@@ -796,12 +850,16 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
         toTime: toTimeStr,
       )),
     );
+    final isPeriodLoading =
+        speciesAsync.isLoading || speciesAsync.isRefreshing;
+    final l10n = AppLocalizations.of(context)!;
 
     final api = ref.watch(apiServiceProvider);
 
     return Column(
       children: [
         _buildPeriodFilters(),
+        TopProgressBar(isLoading: isPeriodLoading),
         if (_searchQuery.isNotEmpty)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -809,7 +867,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
               children: [
                 Expanded(
                   child: Text(
-                    '${AppLocalizations.of(context)!.searchSpeciesHint}: $_searchQuery',
+                    '${l10n.searchSpeciesHint}: $_searchQuery',
                     style: TextStyle(
                       color: AppColors.primaryLight,
                       fontWeight: FontWeight.bold,
@@ -862,7 +920,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                       ),
                       SizedBox(height: 12),
                       Text(
-                        AppLocalizations.of(context)!.noResultsFound,
+                        l10n.noResultsFound,
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
                     ],
@@ -875,13 +933,14 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                 itemCount: filteredSpecies.length,
                 itemBuilder: (context, index) {
                   final species = filteredSpecies[index];
-                  final comName =
-                      species['Com_Name'] ??
-                      AppLocalizations.of(context)!.unknown;
-                  final sciName = species['Sci_Name'] ?? '';
+                  final comName = species['Com_Name'] ?? l10n.unknown;
+                  final sciName = (species['Sci_Name'] ?? '').toString();
                   final count = species['Count'] ?? 0;
+                  final groupKey =
+                      'byperiod_${fromDateStr}_${toDateStr}_${fromTimeStr}_${toTimeStr}_$sciName';
 
                   return ExpansionTile(
+                    key: PageStorageKey(groupKey),
                     initiallyExpanded:
                         (_searchQuery.isNotEmpty &&
                             (sciName.toLowerCase() ==
@@ -934,45 +993,11 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                               toTime: toTimeStr,
                             )),
                           );
-
-                          return recordingsAsync.when(
-                            data: (recordings) {
-                              if (recordings.isEmpty) {
-                                return Padding(
-                                  padding: const EdgeInsets.all(16.0),
-                                  child: Text(
-                                    AppLocalizations.of(
-                                      context,
-                                    )!.noRecordingsAvailable,
-                                  ),
-                                );
-                              }
-
-                              return Column(
-                                children: recordings.map<Widget>((r) {
-                                  final d = Detection.fromJson(r);
-                                  final spectrogramUrl = api
-                                      .getSpectrogramImageUrl(d.extractedPath);
-                                  return _buildRecordingTile(
-                                    d,
-                                    spectrogramUrl,
-                                    api,
-                                  );
-                                }).toList(),
-                              );
-                            },
-                            loading: () => Padding(
-                              padding: EdgeInsets.all(16.0),
-                              child: CircularProgressIndicator(
-                                color: AppColors.primaryLight,
-                              ),
-                            ),
-                            error: (e, _) => Padding(
-                              padding: const EdgeInsets.all(16.0),
-                              child: Text(
-                                '${AppLocalizations.of(context)!.errorOccurred}: $e',
-                              ),
-                            ),
+                          return _buildLazyRawRecordingsList(
+                            recordingsAsync: recordingsAsync,
+                            groupKey: groupKey,
+                            api: api,
+                            l10n: l10n,
                           );
                         },
                       ),
@@ -981,11 +1006,14 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                 },
               );
             },
-            loading: () => Center(
-              child: CircularProgressIndicator(color: AppColors.primaryLight),
+            loading: () => CenteredLoadingIndicator(
+              message: l10n.loadingSpecies,
             ),
             error: (e, _) => Center(
-              child: Text('${AppLocalizations.of(context)!.errorOccurred}: $e'),
+              child: Text(
+                '${l10n.errorOccurred}: $e',
+                style: TextStyle(color: AppColors.error),
+              ),
             ),
           ),
         ),
