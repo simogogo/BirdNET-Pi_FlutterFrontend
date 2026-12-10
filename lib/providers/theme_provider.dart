@@ -30,10 +30,10 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 
   /// Cambia tema in tempo reale e persiste in SharedPreferences.
   Future<void> setScheme(String scheme) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_kColorSchemeKey, scheme);
     final mode = scheme == 'light' ? ThemeMode.light : ThemeMode.dark;
     AppColors.setDark(mode == ThemeMode.dark);
     state = mode;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kColorSchemeKey, scheme);
   }
 }

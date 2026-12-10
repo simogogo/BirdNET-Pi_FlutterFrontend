@@ -106,6 +106,7 @@ class _BasicSettingsScreenState extends ConsumerState<BasicSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(themeModeProvider);
     ref.listen<AuthState>(authProvider, (previous, next) {
       final wasAuth = previous?.isAuthenticated ?? false;
       if (!wasAuth && next.isAuthenticated) {

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 import '../l10n/app_localizations.dart';
 import '../config/theme.dart';
+import '../providers/theme_provider.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,6 +34,10 @@ class AppShell extends ConsumerStatefulWidget {
 class _AppShellState extends ConsumerState<AppShell> {
   @override
   Widget build(BuildContext context) {
+    // Ricostruisce bottom bar e drawer immediatamente al cambio tema
+    // (AppColors utilizza getter statici).
+    ref.watch(themeModeProvider);
+
     return Scaffold(
       key: AppShell.scaffoldKey,
       drawer: _buildDrawerContent(context),
