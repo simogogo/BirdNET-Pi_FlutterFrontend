@@ -362,6 +362,11 @@ class _DetectionDetailSheetState extends ConsumerState<DetectionDetailSheet> {
             .read(todayDetectionsProvider.notifier)
             .updateLockStatus(fileName, newLock);
       }
+      if (widget.onChanged != null) {
+        widget.onChanged!();
+      } else {
+        invalidateRecordings(ref);
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -538,7 +543,7 @@ class _DetectionDetailSheetState extends ConsumerState<DetectionDetailSheet> {
                 ),
                 _ActionButton(
                   icon: _isLocked ? Icons.lock : Icons.lock_open,
-                  label: l10n.protect,
+                  label: _isLocked ? l10n.unprotect : l10n.protect,
                   color: _isLocked ? AppColors.accent : AppColors.textSecondary,
                   onTap: _toggleProtect,
                 ),

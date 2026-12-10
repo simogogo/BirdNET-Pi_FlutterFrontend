@@ -85,6 +85,7 @@ class ApiService {
   Future<List<Detection>> getDetections({
     required String date,
     String? species,
+    String? hour,
     double? minConfidence,
     int? limit,
     int? offset,
@@ -93,6 +94,7 @@ class ApiService {
       final url = ApiConfig.detections(
         date: date,
         species: species,
+        hour: hour,
         minConfidence: minConfidence,
         limit: limit,
         offset: offset,
@@ -106,6 +108,19 @@ class ApiService {
     } catch (e) {
       return [];
     }
+  }
+
+  /// Recupera il riepilogo completo per data (tutte le specie e ore, senza limite 1500)
+  Future<Map<String, dynamic>> getDetectionsSummary({
+    required String date,
+    double? minConfidence,
+  }) async {
+    final url = ApiConfig.detectionsSummary(
+      date: date,
+      minConfidence: minConfidence,
+    );
+    final response = await _dio.get(url);
+    return Map<String, dynamic>.from(response.data['data'] ?? {});
   }
 
   /// Recupera le detection di oggi (scorciatoia)

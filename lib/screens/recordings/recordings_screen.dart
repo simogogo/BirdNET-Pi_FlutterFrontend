@@ -277,14 +277,24 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
         ),
         Expanded(
           child: ref
-              .watch(allDetectionsForDateProvider(dateStr))
+              .watch(
+                dateDetectionsSummaryProvider((
+                  date: dateStr,
+                  minConfidence: _minConfidence,
+                )),
+              )
               .when(
-                data: (allDetectionsRaw) {
-                  final allDetections = allDetectionsRaw
-                      .where((d) => d.confidence >= _minConfidence)
-                      .toList();
+                data: (summary) {
+                  final total = (summary['total'] as num?)?.toInt() ?? 0;
+                  final speciesList = List<Map<String, dynamic>>.from(
+                    summary['species'] ?? const [],
+                  );
+                  final hoursList = List<Map<String, dynamic>>.from(
+                    summary['hours'] ?? const [],
+                  );
 
-                  if (allDetections.isEmpty) {
+                  if (total == 0 ||
+                      (_isGroupByTime ? hoursList.isEmpty : speciesList.isEmpty)) {
                     return Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -305,23 +315,16 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                   }
 
                   if (_isGroupByTime) {
-                    final byHour = <String, List<Detection>>{};
-                    for (final d in allDetections) {
-                      final hour = d.time.length >= 2
-                          ? d.time.substring(0, 2)
-                          : '00';
-                      byHour.putIfAbsent(hour, () => []).add(d);
-                    }
-                    final sortedHours = byHour.keys.toList()
-                      ..sort((a, b) => b.compareTo(a));
-
                     return ListView.builder(
                       padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: sortedHours.length,
+                      itemCount: hoursList.length,
                       itemBuilder: (context, index) {
-                        final hour = sortedHours[index];
-                        final hourDetections = byHour[hour]!;
+                        final item = hoursList[index];
+                        final hour = (item['hour'] ?? '00').toString();
+                        final count = (item['count'] as num?)?.toInt() ?? 0;
+
                         return ExpansionTile(
+                          key: PageStorageKey('bydate_hour_${dateStr}_$hour'),
                           leading: Icon(
                             Icons.schedule,
                             color: AppColors.primaryLight,
@@ -336,7 +339,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                               Text(
                                 AppLocalizations.of(
                                   context,
-                                )!.detectionsCount(hourDetections.length),
+                                )!.detectionsCount(count),
                                 style: TextStyle(
                                   color: AppColors.textHint,
                                   fontSize: 13,
@@ -346,30 +349,63 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                               const Icon(Icons.expand_more, size: 20),
                             ],
                           ),
-                          children: hourDetections.map(
-                            (d) => _buildDismissibleRecording(d, api, dateStr),
-                          ).toList(),
+                          children: [
+                            Consumer(
+                              builder: (context, ref, child) {
+                                final detsAsync = ref.watch(
+                                  detectionsForDateHourProvider((
+                                    date: dateStr,
+                                    hour: hour,
+                                    minConfidence: _minConfidence,
+                                  )),
+                                );
+                                return detsAsync.when(
+                                  data: (hourDetections) => Column(
+                                    children: hourDetections
+                                        .map(
+                                          (d) => _buildDismissibleRecording(
+                                            d,
+                                            api,
+                                            dateStr,
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
+                                  loading: () => Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: CircularProgressIndicator(
+                                      color: AppColors.primaryLight,
+                                    ),
+                                  ),
+                                  error: (e, _) => Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Text(
+                                      '${AppLocalizations.of(context)!.errorOccurred}: $e',
+                                      style: TextStyle(color: AppColors.error),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
                         );
                       },
                     );
                   } else {
-                    // Group by species
-                    final bySpecies = <String, List<Detection>>{};
-                    for (final d in allDetections) {
-                      bySpecies.putIfAbsent(d.commonName, () => []).add(d);
-                    }
-
-                    final sortedSpecies = bySpecies.keys.toList()..sort();
-
                     return ListView.builder(
                       padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: sortedSpecies.length,
+                      itemCount: speciesList.length,
                       itemBuilder: (context, index) {
-                        final speciesName = sortedSpecies[index];
-                        final speciesDetections = bySpecies[speciesName]!;
-                        final firstDetection = speciesDetections.first;
+                        final item = speciesList[index];
+                        final speciesName =
+                            (item['Com_Name'] ??
+                                    AppLocalizations.of(context)!.unknown)
+                                .toString();
+                        final sciName = (item['Sci_Name'] ?? '').toString();
+                        final count = (item['count'] as num?)?.toInt() ?? 0;
 
                         return ExpansionTile(
+                          key: PageStorageKey('bydate_sp_${dateStr}_$sciName'),
                           leading: Container(
                             width: 40,
                             height: 40,
@@ -379,7 +415,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                             ),
                             child: Center(
                               child: Text(
-                                '${speciesDetections.length}',
+                                '$count',
                                 style: TextStyle(
                                   color: AppColors.primaryLight,
                                   fontWeight: FontWeight.bold,
@@ -392,16 +428,52 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
                           subtitle: Text(
-                            firstDetection.scientificName,
+                            sciName,
                             style: TextStyle(
                               fontStyle: FontStyle.italic,
                               fontSize: 12,
                               color: AppColors.textHint,
                             ),
                           ),
-                          children: speciesDetections.map((d) {
-                            return _buildDismissibleRecording(d, api, dateStr);
-                          }).toList(),
+                          children: [
+                            Consumer(
+                              builder: (context, ref, child) {
+                                final detsAsync = ref.watch(
+                                  detectionsForDateSpeciesProvider((
+                                    date: dateStr,
+                                    species: sciName,
+                                    minConfidence: _minConfidence,
+                                  )),
+                                );
+                                return detsAsync.when(
+                                  data: (speciesDetections) => Column(
+                                    children: speciesDetections
+                                        .map(
+                                          (d) => _buildDismissibleRecording(
+                                            d,
+                                            api,
+                                            dateStr,
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
+                                  loading: () => Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: CircularProgressIndicator(
+                                      color: AppColors.primaryLight,
+                                    ),
+                                  ),
+                                  error: (e, _) => Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Text(
+                                      '${AppLocalizations.of(context)!.errorOccurred}: $e',
+                                      style: TextStyle(color: AppColors.error),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
                         );
                       },
                     );
@@ -610,6 +682,11 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (d is Detection && d.isLocked)
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: Icon(Icons.lock, size: 16, color: AppColors.accent),
+              ),
             ConfidenceBadge(confidence: d.confidence),
             SizedBox(width: 8),
             Icon(Icons.chevron_right, color: AppColors.textHint),
@@ -629,7 +706,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
     final l10n = AppLocalizations.of(context)!;
 
     return Dismissible(
-      key: Key(d.fileName),
+      key: Key('${d.date}_${d.time}_${d.scientificName}_${d.fileName}'),
       direction: DismissDirection.endToStart,
       background: Container(
         alignment: Alignment.centerRight,

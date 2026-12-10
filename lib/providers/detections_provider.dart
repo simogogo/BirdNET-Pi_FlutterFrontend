@@ -82,6 +82,52 @@ final allDetectionsForDateProvider = FutureProvider.autoDispose
       return detections;
     });
 
+/// Provider per il riepilogo completo giornaliero (tutte le specie e tutte le ore)
+final dateDetectionsSummaryProvider = FutureProvider.autoDispose
+    .family<Map<String, dynamic>, ({String date, double minConfidence})>((
+      ref,
+      params,
+    ) async {
+      ref.watch(recordingsRefreshTriggerProvider);
+      final api = ref.watch(apiServiceProvider);
+      return api.getDetectionsSummary(
+        date: params.date,
+        minConfidence: params.minConfidence > 0 ? params.minConfidence : null,
+      );
+    });
+
+/// Provider lazy per le detection di una singola specie in una data
+final detectionsForDateSpeciesProvider = FutureProvider.autoDispose
+    .family<
+      List<Detection>,
+      ({String date, String species, double minConfidence})
+    >((ref, params) async {
+      ref.watch(recordingsRefreshTriggerProvider);
+      final api = ref.watch(apiServiceProvider);
+      return api.getDetections(
+        date: params.date,
+        species: params.species,
+        minConfidence: params.minConfidence > 0 ? params.minConfidence : null,
+        limit: 1000,
+      );
+    });
+
+/// Provider lazy per le detection di una singola fascia oraria in una data
+final detectionsForDateHourProvider = FutureProvider.autoDispose
+    .family<List<Detection>, ({String date, String hour, double minConfidence})>((
+      ref,
+      params,
+    ) async {
+      ref.watch(recordingsRefreshTriggerProvider);
+      final api = ref.watch(apiServiceProvider);
+      return api.getDetections(
+        date: params.date,
+        hour: params.hour,
+        minConfidence: params.minConfidence > 0 ? params.minConfidence : null,
+        limit: 1000,
+      );
+    });
+
 /// Provider per l'elenco di tutte le specie storicamente identificate
 final allSpeciesProvider =
     FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) async {

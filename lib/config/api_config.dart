@@ -22,6 +22,7 @@ class ApiConfig {
   static String detections({
     String? date,
     String? species,
+    String? hour,
     double? minConfidence,
     int? limit,
     int? offset,
@@ -29,12 +30,24 @@ class ApiConfig {
     final params = <String, String>{};
     if (date != null) params['date'] = date;
     if (species != null) params['species'] = species;
+    if (hour != null) params['hour'] = hour;
     if (minConfidence != null) {
       params['min_confidence'] = minConfidence.toString();
     }
     if (limit != null) params['limit'] = limit.toString();
     if (offset != null) params['offset'] = offset.toString();
     return _withParams('$baseUrl/api/v2/detections', params);
+  }
+
+  static String detectionsSummary({
+    required String date,
+    double? minConfidence,
+  }) {
+    final params = <String, String>{'date': date};
+    if (minConfidence != null && minConfidence > 0) {
+      params['min_confidence'] = minConfidence.toString();
+    }
+    return _withParams('$baseUrl/api/v2/detections/summary', params);
   }
 
   // Species
