@@ -42,11 +42,18 @@ class _ReportContentViewState extends State<ReportContentView> {
   bool _showTemp = false;
   bool _showWind = false;
   late String _cacheBuster;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
     _cacheBuster = DateTime.now().millisecondsSinceEpoch.toString();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -63,6 +70,7 @@ class _ReportContentViewState extends State<ReportContentView> {
 
     return Expanded(
       child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
         onHorizontalDragEnd: widget.onHorizontalDragEnd,
         child: FutureBuilder<Map<String, dynamic>>(
           future: widget.future,
@@ -119,13 +127,12 @@ class _ReportContentViewState extends State<ReportContentView> {
               children: [
                 TopProgressBar(isLoading: isWaiting),
                 Expanded(
-                  child: AnimatedOpacity(
-                    opacity: isWaiting ? 0.55 : 1.0,
-                    duration: const Duration(milliseconds: 180),
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Stack(
+                    children: [
+                      ListView(
+                        controller: _scrollController,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        addRepaintBoundaries: true,
                         children: [
                   // Header card
                   Padding(
@@ -508,7 +515,17 @@ class _ReportContentViewState extends State<ReportContentView> {
                     ),
                         ],
                       ),
-                    ),
+                      if (isWaiting)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: ColoredBox(
+                              color: AppColors.background.withValues(
+                                alpha: 0.45,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ],

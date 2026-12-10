@@ -70,7 +70,8 @@ class TrendsHeatmapWidget extends StatelessWidget {
       }
     }
 
-    return Container(
+    return RepaintBoundary(
+      child: Container(
       height: 350,
       padding: padding,
       decoration: showBox
@@ -106,6 +107,7 @@ class TrendsHeatmapWidget extends StatelessWidget {
           );
         },
       ),
+    ),
     );
   }
 }
@@ -200,7 +202,15 @@ class TrendsHeatmapPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant TrendsHeatmapPainter oldDelegate) =>
+      oldDelegate.maxCount != maxCount ||
+      oldDelegate.dates.length != dates.length ||
+      oldDelegate.data.length != data.length ||
+      oldDelegate.sunInfo.length != sunInfo.length ||
+      (dates.isNotEmpty &&
+          oldDelegate.dates.isNotEmpty &&
+          (oldDelegate.dates.first != dates.first ||
+              oldDelegate.dates.last != dates.last));
 }
 
 class _TimelineLabelsPainter extends CustomPainter {

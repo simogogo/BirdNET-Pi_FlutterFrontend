@@ -199,7 +199,8 @@ class _LdfcsChartWidgetInternalState extends State<LdfcsChartWidgetInternal> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return SizedBox(
+    return RepaintBoundary(
+      child: SizedBox(
       height: widget.height + (widget.hourlyWeather != null ? 80 : 20),
       child: ScrollConfiguration(
         behavior: LdfcsScrollBehavior(),
@@ -268,6 +269,7 @@ class _LdfcsChartWidgetInternalState extends State<LdfcsChartWidgetInternal> {
           ),
         ),
       ),
+    ),
     );
   }
 }
@@ -298,8 +300,10 @@ class _WeatherHeader extends StatelessWidget {
                       isNightClear ? 'assets/images/weather/clearmoon.png' : 'assets/images/weather/${condition.toLowerCase()}.png',
                       width: 24,
                       height: 24,
+                      cacheWidth: 48,
+                      cacheHeight: 48,
                       fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
                     ),
                   ),
                 );

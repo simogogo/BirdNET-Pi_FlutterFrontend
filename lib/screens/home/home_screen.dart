@@ -57,10 +57,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         },
         child: CustomScrollView(
           slivers: [
-            // App Bar
+            // App Bar (pinned fisso senza floating/expandedHeight per evitare relayout per frame su iOS)
             SliverAppBar(
-              expandedHeight: 60,
-              floating: true,
               pinned: true,
               backgroundColor: AppColors.surface,
               leading: IconButton(
@@ -106,12 +104,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
             // Comprehensive Stats Box
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+              child: RepaintBoundary(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: _buildStatsBox(context, overviewAsync),
                 ),
-                child: _buildStatsBox(context, overviewAsync),
               ),
             ),
 
@@ -170,23 +170,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
             // Today's Heatmap Chart
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+              child: RepaintBoundary(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: _buildHeatmapChartBox(context, api),
                 ),
-                child: _buildHeatmapChartBox(context, api),
               ),
             ),
 
             // LDFCS Section (Standard & Indices)
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+              child: RepaintBoundary(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: _buildLdfcsSection(context, api),
                 ),
-                child: _buildLdfcsSection(context, api),
               ),
             ),
             /*
@@ -208,12 +212,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
             // Current Analyzing Spectrogram (auto-refresh)
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+              child: RepaintBoundary(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: _CurrentAnalyzingBox(apiService: api),
                 ),
-                child: _CurrentAnalyzingBox(apiService: api),
               ),
             ),
 
@@ -857,6 +863,7 @@ class _CurrentAnalyzingBoxState extends State<_CurrentAnalyzingBox> {
                       _spectrogramUrl,
                       width: double.infinity,
                       fit: BoxFit.contain,
+                      gaplessPlayback: true,
                       loadingBuilder: (context, child, loadingProgress) {
                         if (loadingProgress == null) return child;
                         return Container(

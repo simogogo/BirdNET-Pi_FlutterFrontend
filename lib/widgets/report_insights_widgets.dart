@@ -26,7 +26,8 @@ class ReportInsightsWidget extends StatelessWidget {
 
     final isNarrow = MediaQuery.of(context).size.width < 600;
 
-    return Padding(
+    return RepaintBoundary(
+      child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
         decoration: BoxDecoration(
@@ -82,6 +83,7 @@ class ReportInsightsWidget extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -177,16 +179,15 @@ class _HourlyRadialChartState extends State<HourlyRadialChart> {
               PieChartData(
                 pieTouchData: PieTouchData(
                   touchCallback: (FlTouchEvent event, pieTouchResponse) {
-                    setState(() {
-                      if (!event.isInterestedForInteractions ||
-                          pieTouchResponse == null ||
-                          pieTouchResponse.touchedSection == null) {
-                        touchedIndex = -1;
-                        return;
-                      }
-                      touchedIndex =
-                          pieTouchResponse.touchedSection!.touchedSectionIndex;
-                    });
+                    final int newIndex =
+                        (!event.isInterestedForInteractions ||
+                            pieTouchResponse == null ||
+                            pieTouchResponse.touchedSection == null)
+                        ? -1
+                        : pieTouchResponse.touchedSection!.touchedSectionIndex;
+                    if (newIndex != touchedIndex) {
+                      setState(() => touchedIndex = newIndex);
+                    }
                   },
                 ),
                 startDegreeOffset: 270, // Start at 00:00 (top)
@@ -417,16 +418,15 @@ class _SpeciesPieChartState extends State<SpeciesPieChart> {
           PieChartData(
             pieTouchData: PieTouchData(
               touchCallback: (FlTouchEvent event, pieTouchResponse) {
-                setState(() {
-                  if (!event.isInterestedForInteractions ||
-                      pieTouchResponse == null ||
-                      pieTouchResponse.touchedSection == null) {
-                    touchedIndex = -1;
-                    return;
-                  }
-                  touchedIndex =
-                      pieTouchResponse.touchedSection!.touchedSectionIndex;
-                });
+                final int newIndex =
+                    (!event.isInterestedForInteractions ||
+                        pieTouchResponse == null ||
+                        pieTouchResponse.touchedSection == null)
+                    ? -1
+                    : pieTouchResponse.touchedSection!.touchedSectionIndex;
+                if (newIndex != touchedIndex) {
+                  setState(() => touchedIndex = newIndex);
+                }
               },
             ),
             borderData: FlBorderData(show: false),

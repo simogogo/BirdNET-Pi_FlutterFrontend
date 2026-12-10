@@ -37,11 +37,12 @@ class SpeciesHourlyHeatmapWidget extends StatelessWidget {
       }
     }
 
-    return Container(
+    return RepaintBoundary(
+      child: Container(
       decoration: BoxDecoration(
         color: Theme.of(context).brightness == Brightness.dark
             ? Colors.black26
-            : Colors.grey.withOpacity(0.05),
+            : Colors.grey.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.divider),
       ),
@@ -109,8 +110,10 @@ class SpeciesHourlyHeatmapWidget extends StatelessWidget {
                                         : 'assets/images/weather/${condition.toLowerCase()}.png',
                                     width: 50, // Ulteriormente maggiorata
                                     height: 50,
+                                    cacheWidth: 100,
+                                    cacheHeight: 100,
                                     fit: BoxFit.contain,
-                                    errorBuilder: (_, __, ___) =>
+                                    errorBuilder: (_, _, _) =>
                                         const SizedBox.shrink(),
                                   ),
                                 ),
@@ -437,52 +440,27 @@ class SpeciesHourlyHeatmapWidget extends StatelessWidget {
                           ), // MouseRegion / InkWell
                           const SizedBox(width: 8),
 
-                          // Right Panel: Hourly Grid
+                          // Right Panel: Hourly Grid (single CustomPaint instead of 24 bordered Containers)
                           Expanded(
-                            child: Row(
-                              children: List.generate(24, (index) {
-                                final count = hours[index];
-                                // Map intensity logarithmically or linearly.
-                                // Here we use linear relative to the max cell, enforcing a min alpha if count > 0.
-                                double alpha = 0.0;
-                                if (count > 0 && maxCell > 0) {
-                                  alpha = 0.2 + (0.8 * (count / maxCell));
-                                  alpha = alpha.clamp(0.2, 1.0);
-                                }
-
-                                return Container(
-                                  width: cellWidth,
-                                  height: rowHeight,
-                                  decoration: BoxDecoration(
-                                    color: count > 0
-                                        ? AppColors.primaryLight.withOpacity(alpha)
-                                        : AppColors.cardElevated.withOpacity(0.3),
-                                    border: Border.all(
-                                      color: AppColors.divider.withOpacity(0.3),
-                                      width: 0.5,
-                                    ),
+                            child: SizedBox(
+                              height: rowHeight,
+                              child: CustomPaint(
+                                painter: _SpeciesHourlyRowPainter(
+                                  hours: hours,
+                                  maxCell: maxCell,
+                                  isDark:
+                                      Theme.of(context).brightness ==
+                                      Brightness.dark,
+                                  primaryLight: AppColors.primaryLight,
+                                  emptyFill: AppColors.cardElevated.withValues(
+                                    alpha: 0.3,
                                   ),
-                                  alignment: Alignment.center,
-                                  child: count > 0 && cellWidth >= 16
-                                      ? Text(
-                                          count.toString(),
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.bold,
-                                            // Make text white for dark backgrounds, dark for light backgrounds
-                                            color:
-                                                (alpha > 0.5 ||
-                                                    Theme.of(
-                                                          context,
-                                                        ).brightness ==
-                                                        Brightness.dark)
-                                                ? Colors.white
-                                                : AppColors.textPrimary,
-                                          ),
-                                        )
-                                      : null,
-                                );
-                              }),
+                                  borderColor: AppColors.divider.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                  textPrimary: AppColors.textPrimary,
+                                ),
+                              ),
                             ),
                           ),
                         ],
@@ -495,6 +473,93 @@ class SpeciesHourlyHeatmapWidget extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
+  }
+}
+
+class _SpeciesHourlyRowPainter extends CustomPainter {
+  final List<int> hours;
+  final int maxCell;
+  final bool isDark;
+  final Color primaryLight;
+  final Color emptyFill;
+  final Color borderColor;
+  final Color textPrimary;
+
+  _SpeciesHourlyRowPainter({
+    required this.hours,
+    required this.maxCell,
+    required this.isDark,
+    required this.primaryLight,
+    required this.emptyFill,
+    required this.borderColor,
+    required this.textPrimary,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.width <= 0 || size.height <= 0) return;
+    final cellWidth = size.width / 24.0;
+    final fillPaint = Paint()..style = PaintingStyle.fill;
+    final borderPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.5
+      ..color = borderColor;
+    final textPainter = TextPainter(
+      textDirection: TextDirection.ltr,
+      textAlign: TextAlign.center,
+    );
+
+    for (int i = 0; i < 24; i++) {
+      final count = i < hours.length ? hours[i] : 0;
+      double alpha = 0.0;
+      if (count > 0 && maxCell > 0) {
+        alpha = (0.2 + (0.8 * (count / maxCell))).clamp(0.2, 1.0);
+      }
+
+      final rect = Rect.fromLTWH(i * cellWidth, 0, cellWidth, size.height);
+      fillPaint.color = count > 0
+          ? primaryLight.withValues(alpha: alpha)
+          : emptyFill;
+      canvas.drawRect(rect, fillPaint);
+      canvas.drawRect(rect, borderPaint);
+
+      if (count > 0 && cellWidth >= 16) {
+        textPainter.text = TextSpan(
+          text: count.toString(),
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+            color: (alpha > 0.5 || isDark) ? Colors.white : textPrimary,
+          ),
+        );
+        textPainter.layout(maxWidth: cellWidth);
+        textPainter.paint(
+          canvas,
+          Offset(
+            rect.left + (cellWidth - textPainter.width) / 2,
+            (size.height - textPainter.height) / 2,
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _SpeciesHourlyRowPainter oldDelegate) {
+    if (oldDelegate.maxCell != maxCell ||
+        oldDelegate.isDark != isDark ||
+        oldDelegate.primaryLight != primaryLight ||
+        oldDelegate.emptyFill != emptyFill ||
+        oldDelegate.borderColor != borderColor ||
+        oldDelegate.textPrimary != textPrimary ||
+        oldDelegate.hours.length != hours.length) {
+      return true;
+    }
+    for (int i = 0; i < hours.length; i++) {
+      if (oldDelegate.hours[i] != hours[i]) return true;
+    }
+    return false;
   }
 }

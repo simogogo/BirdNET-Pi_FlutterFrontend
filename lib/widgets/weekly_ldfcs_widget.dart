@@ -185,7 +185,8 @@ class _WeeklyLdfcsWidgetState extends State<WeeklyLdfcsWidget> {
 
     final imageUrl = ApiConfig.chartImage(fileName, cacheBuster: widget.cacheBuster);
 
-    return Padding(
+    return RepaintBoundary(
+      child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -285,6 +286,7 @@ class _WeeklyLdfcsWidgetState extends State<WeeklyLdfcsWidget> {
           ),
         ],
       ),
+    ),
     );
   }
 }
