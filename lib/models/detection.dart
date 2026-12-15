@@ -8,6 +8,8 @@ class Detection {
   final String? latitude;
   final String? longitude;
   final bool isLocked;
+  final String? vocalization;
+  final double? vocConfidence;
 
   Detection({
     required this.date,
@@ -19,9 +21,20 @@ class Detection {
     this.latitude,
     this.longitude,
     this.isLocked = false,
+    this.vocalization,
+    this.vocConfidence,
   });
 
   factory Detection.fromJson(Map<String, dynamic> json) {
+    final rawVoc = (json['vocalization'] ?? json['Vocalization'])?.toString().trim();
+    final rawVocConf = json['voc_confidence'] ?? json['Voc_Confidence'];
+    double? parsedVocConf;
+    if (rawVocConf is num) {
+      parsedVocConf = rawVocConf.toDouble();
+    } else if (rawVocConf is String && rawVocConf.isNotEmpty) {
+      parsedVocConf = double.tryParse(rawVocConf);
+    }
+
     return Detection(
       date: json['date'] ?? json['Date'] ?? '',
       time: json['time'] ?? json['Time'] ?? '',
@@ -32,6 +45,8 @@ class Detection {
       latitude: json['latitude']?.toString(),
       longitude: json['longitude']?.toString(),
       isLocked: json['is_locked'] == true,
+      vocalization: (rawVoc != null && rawVoc.isNotEmpty) ? rawVoc : null,
+      vocConfidence: parsedVocConf,
     );
   }
 
@@ -55,6 +70,8 @@ class Detection {
     String? latitude,
     String? longitude,
     bool? isLocked,
+    String? vocalization,
+    double? vocConfidence,
   }) {
     return Detection(
       date: date ?? this.date,
@@ -66,6 +83,8 @@ class Detection {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       isLocked: isLocked ?? this.isLocked,
+      vocalization: vocalization ?? this.vocalization,
+      vocConfidence: vocConfidence ?? this.vocConfidence,
     );
   }
 }

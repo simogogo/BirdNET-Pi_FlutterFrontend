@@ -12,6 +12,7 @@ import '../providers/species_labels_provider.dart';
 import '../models/detection.dart';
 import '../providers/detections_provider.dart';
 import 'confidence_badge.dart';
+import 'vocalization_badge.dart';
 
 /// Pannello dettaglio detection riutilizzabile.
 /// Mostra spettrogramma, player audio e azioni (elimina, cambia ID, proteggi, scarica).
@@ -448,25 +449,74 @@ class _DetectionDetailSheetState extends ConsumerState<DetectionDetailSheet> {
           ),
           const SizedBox(height: 16),
 
-          // Confidence + date/time
-          Row(
-            children: [
-              ConfidenceBadge(confidence: detection.confidence),
-              SizedBox(width: 12),
-              Icon(Icons.calendar_today, size: 14, color: AppColors.textHint),
-              SizedBox(width: 4),
-              Text(
-                detection.date,
-                style: TextStyle(color: AppColors.textSecondary),
-              ),
-              SizedBox(width: 12),
-              Icon(Icons.access_time, size: 14, color: AppColors.textHint),
-              SizedBox(width: 4),
-              Text(
-                detection.time,
-                style: TextStyle(color: AppColors.textSecondary),
-              ),
-            ],
+          // Confidence + vocalization + date/time
+          Builder(
+            builder: (context) {
+              String? voc;
+              double? vocConf;
+              if (detection is Detection) {
+                voc = detection.vocalization;
+                vocConf = detection.vocConfidence;
+              } else if (detection is Map) {
+                final rawVoc =
+                    (detection['vocalization'] ?? detection['Vocalization'])
+                        ?.toString()
+                        .trim();
+                voc = (rawVoc != null && rawVoc.isNotEmpty) ? rawVoc : null;
+                final rawConf =
+                    detection['voc_confidence'] ?? detection['Voc_Confidence'];
+                if (rawConf is num) {
+                  vocConf = rawConf.toDouble();
+                } else if (rawConf is String) {
+                  vocConf = double.tryParse(rawConf);
+                }
+              }
+
+              return Wrap(
+                spacing: 10,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  ConfidenceBadge(confidence: detection.confidence),
+                  if (voc != null)
+                    VocalizationBadge(
+                      vocalization: voc,
+                      vocConfidence: vocConf,
+                      showConfidence: true,
+                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.calendar_today,
+                        size: 14,
+                        color: AppColors.textHint,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        detection.date,
+                        style: TextStyle(color: AppColors.textSecondary),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.access_time,
+                        size: 14,
+                        color: AppColors.textHint,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        detection.time,
+                        style: TextStyle(color: AppColors.textSecondary),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 20),
 

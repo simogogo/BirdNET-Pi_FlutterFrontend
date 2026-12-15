@@ -667,6 +667,9 @@
   "wpVocalizationEnabled": "Etichettatura vocalizzazioni WP (Song / Flight Call / Call)",
   "wpVocalizationEnabledSubtitle": "Usa il modello cappello ONNX del Paleartico Occidentale sugli embedding di BirdNET+ V3.0 per etichettare le rilevazioni come Song, Flight Call o Call senza alterare i conteggi specie.",
   "wpVocMinConf": "Confidenza minima vocalizzazione [0.35 - 0.95]",
-  "wpVocMinConfHelp": "Probabilità minima richiesta per assegnare un'etichetta vocale (Song, Flight Call, Call). Sotto questa soglia la rilevazione viene salvata senza etichetta vocale (consigliato: 0.65)."
+  "wpVocMinConfHelp": "Probabilità minima richiesta per assegnare un'etichetta vocale (Song, Flight Call, Call). Sotto questa soglia la rilevazione viene salvata senza etichetta vocale (consigliato: 0.65).",
+  "vocalizationSong": "Canto",
+  "vocalizationFlightCall": "In volo",
+  "vocalizationCall": "Richiamo"
 }
 

@@ -13,6 +13,7 @@ import '../../widgets/auth_lock_icon.dart';
 import '../../widgets/confidence_badge.dart';
 import '../../widgets/detection_detail_sheet.dart';
 import '../../widgets/progressive_loader.dart';
+import '../../widgets/vocalization_badge.dart';
 
 class RecordingsScreen extends ConsumerStatefulWidget {
   final int? initialTab;
@@ -837,9 +838,21 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
           d.commonName,
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
-        subtitle: Text(
-          '${d.date} ${d.time}',
-          style: TextStyle(fontSize: 12, color: AppColors.textHint),
+        subtitle: Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              '${d.date} ${d.time}',
+              style: TextStyle(fontSize: 12, color: AppColors.textHint),
+            ),
+            if (d is Detection && d.vocalization != null)
+              VocalizationBadge(
+                vocalization: d.vocalization,
+                compact: true,
+              ),
+          ],
         ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
