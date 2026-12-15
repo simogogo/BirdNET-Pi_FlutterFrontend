@@ -4,6 +4,7 @@ import '../config/theme.dart';
 import '../models/detection.dart';
 import '../services/api_service.dart';
 import 'confidence_badge.dart';
+import 'vocalization_badge.dart';
 
 class DetectionCard extends StatelessWidget {
   final Detection detection;
@@ -95,23 +96,36 @@ class DetectionCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     SizedBox(height: 6),
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Icon(
-                          Icons.access_time,
-                          size: 13,
-                          color: AppColors.textHint,
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.access_time,
+                              size: 13,
+                              color: AppColors.textHint,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              detection.time.length >= 5
+                                  ? detection.time.substring(0, 5)
+                                  : detection.time,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textHint,
+                              ),
+                            ),
+                          ],
                         ),
-                        SizedBox(width: 4),
-                        Text(
-                          detection.time.length >= 5
-                              ? detection.time.substring(0, 5)
-                              : detection.time,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textHint,
+                        if (detection.vocalization != null)
+                          VocalizationBadge(
+                            vocalization: detection.vocalization,
+                            compact: true,
                           ),
-                        ),
                       ],
                     ),
                   ],
