@@ -670,6 +670,11 @@
   "wpVocMinConfHelp": "Probabilità minima richiesta per assegnare un'etichetta vocale (Song, Flight Call, Call). Sotto questa soglia la rilevazione viene salvata senza etichetta vocale (consigliato: 0.65).",
   "vocalizationSong": "Canto",
   "vocalizationFlightCall": "In volo",
-  "vocalizationCall": "Richiamo"
+  "vocalizationCall": "Richiamo",
+  "vocalizationAll": "Tutte",
+  "vocalizationUnclassified": "Non classificate",
+  "vocalizationsInPeriod": "Vocalizzazioni nel periodo",
+  "timelineTotal": "Totale",
+  "timelineByVocalization": "Per vocalizzazione"
 }
 

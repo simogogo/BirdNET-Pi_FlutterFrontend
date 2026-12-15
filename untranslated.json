@@ -6,7 +6,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "de": [
@@ -16,7 +21,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "el": [
@@ -26,7 +36,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "es": [
@@ -36,7 +51,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "et": [
@@ -46,7 +66,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "fi": [
@@ -56,7 +81,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "fr": [
@@ -66,7 +96,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "hr": [
@@ -76,7 +111,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "id": [
@@ -86,7 +126,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "ja": [
@@ -96,7 +141,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "nl": [
@@ -106,7 +156,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "no": [
@@ -116,7 +171,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "pl": [
@@ -126,7 +186,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "pt": [
@@ -136,7 +201,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "ro": [
@@ -146,7 +216,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "ru": [
@@ -156,7 +231,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "sl": [
@@ -166,7 +246,12 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ],
 
   "sv": [
@@ -176,6 +261,11 @@
     "wpVocMinConfHelp",
     "vocalizationSong",
     "vocalizationFlightCall",
-    "vocalizationCall"
+    "vocalizationCall",
+    "vocalizationAll",
+    "vocalizationUnclassified",
+    "vocalizationsInPeriod",
+    "timelineTotal",
+    "timelineByVocalization"
   ]
 }

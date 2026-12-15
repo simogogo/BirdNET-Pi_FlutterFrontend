@@ -7,6 +7,11 @@ class VocalizationBadge extends StatelessWidget {
   final bool compact;
   final bool showConfidence;
 
+  static const Color songColor = Color(0xFF26A69A); // Teal
+  static const Color flightCallColor = Color(0xFF42A5F5); // Sky Blue
+  static const Color callColor = Color(0xFFFFA726); // Amber
+  static const Color unclassifiedColor = Color(0xFF78909C); // BlueGrey
+
   const VocalizationBadge({
     super.key,
     required this.vocalization,
@@ -15,27 +20,20 @@ class VocalizationBadge extends StatelessWidget {
     this.showConfidence = false,
   });
 
-  String? get _normalized {
-    final raw = vocalization?.trim().toLowerCase();
-    if (raw == null || raw.isEmpty) return null;
-    if (raw == 'song' || raw == 'flight_call' || raw == 'call') return raw;
-    return null;
-  }
-
-  Color _color(String key) {
+  static Color colorFor(String key) {
     switch (key) {
       case 'song':
-        return const Color(0xFF26A69A); // Teal
+        return songColor;
       case 'flight_call':
-        return const Color(0xFF42A5F5); // Sky Blue
+        return flightCallColor;
       case 'call':
-        return const Color(0xFFFFA726); // Amber
+        return callColor;
       default:
-        return Colors.blueGrey;
+        return unclassifiedColor;
     }
   }
 
-  IconData _icon(String key) {
+  static IconData iconFor(String key) {
     switch (key) {
       case 'song':
         return Icons.music_note_rounded;
@@ -48,7 +46,7 @@ class VocalizationBadge extends StatelessWidget {
     }
   }
 
-  String _label(BuildContext context, String key) {
+  static String labelFor(BuildContext context, String key) {
     final l10n = AppLocalizations.of(context)!;
     switch (key) {
       case 'song':
@@ -57,9 +55,18 @@ class VocalizationBadge extends StatelessWidget {
         return l10n.vocalizationFlightCall;
       case 'call':
         return l10n.vocalizationCall;
+      case 'unclassified':
+        return l10n.vocalizationUnclassified;
       default:
         return key;
     }
+  }
+
+  String? get _normalized {
+    final raw = vocalization?.trim().toLowerCase();
+    if (raw == null || raw.isEmpty) return null;
+    if (raw == 'song' || raw == 'flight_call' || raw == 'call') return raw;
+    return null;
   }
 
   @override
@@ -67,8 +74,8 @@ class VocalizationBadge extends StatelessWidget {
     final key = _normalized;
     if (key == null) return const SizedBox.shrink();
 
-    final color = _color(key);
-    final label = _label(context, key);
+    final color = colorFor(key);
+    final label = labelFor(context, key);
     final text = (showConfidence && vocConfidence != null)
         ? '$label · ${(vocConfidence! * 100).toStringAsFixed(0)}%'
         : label;
@@ -84,7 +91,7 @@ class VocalizationBadge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(_icon(key), size: 11, color: color),
+            Icon(iconFor(key), size: 11, color: color),
             const SizedBox(width: 3),
             Text(
               text,
@@ -114,7 +121,7 @@ class VocalizationBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(_icon(key), size: 14, color: color),
+          Icon(iconFor(key), size: 14, color: color),
           const SizedBox(width: 4),
           Text(
             text,
@@ -126,6 +133,99 @@ class VocalizationBadge extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Compact inline summary of vocalization counts (Tutte | Canto | In volo | Richiamo)
+/// shown on container rows (species / hour headers in Recordings).
+/// Auto-hides when no detections have a vocalization classification.
+class VocalizationCountsRow extends StatelessWidget {
+  final int? total;
+  final int song;
+  final int flightCall;
+  final int call;
+
+  const VocalizationCountsRow({
+    super.key,
+    this.total,
+    required this.song,
+    required this.flightCall,
+    required this.call,
+  });
+
+  bool get hasClassified => (song + flightCall + call) > 0;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!hasClassified) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+
+    Widget buildPill({
+      IconData? icon,
+      required String label,
+      required int count,
+      required Color color,
+    }) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(7),
+          border: Border.all(color: color.withValues(alpha: 0.38)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 10.5, color: color),
+              const SizedBox(width: 3),
+            ],
+            Text(
+              '$label $count',
+              style: TextStyle(
+                color: color,
+                fontSize: 10.5,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Wrap(
+      spacing: 5,
+      runSpacing: 4,
+      children: [
+        if (total != null && total! > 0)
+          buildPill(
+            label: l10n.vocalizationAll,
+            count: total!,
+            color: VocalizationBadge.unclassifiedColor,
+          ),
+        if (song > 0)
+          buildPill(
+            icon: VocalizationBadge.iconFor('song'),
+            label: l10n.vocalizationSong,
+            count: song,
+            color: VocalizationBadge.songColor,
+          ),
+        if (flightCall > 0)
+          buildPill(
+            icon: VocalizationBadge.iconFor('flight_call'),
+            label: l10n.vocalizationFlightCall,
+            count: flightCall,
+            color: VocalizationBadge.flightCallColor,
+          ),
+        if (call > 0)
+          buildPill(
+            icon: VocalizationBadge.iconFor('call'),
+            label: l10n.vocalizationCall,
+            count: call,
+            color: VocalizationBadge.callColor,
+          ),
+      ],
     );
   }
 }

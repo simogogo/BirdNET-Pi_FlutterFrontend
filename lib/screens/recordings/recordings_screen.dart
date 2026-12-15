@@ -200,6 +200,62 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
     );
   }
 
+  Widget _buildSpeciesHeaderSubtitle(
+    String sciName,
+    Map<String, dynamic> item,
+    int totalCount,
+  ) {
+    final vocSong = (item['voc_song'] as num?)?.toInt() ?? 0;
+    final vocFlight = (item['voc_flight_call'] as num?)?.toInt() ?? 0;
+    final vocCall = (item['voc_call'] as num?)?.toInt() ?? 0;
+    final sciText = Text(
+      sciName,
+      style: TextStyle(
+        fontStyle: FontStyle.italic,
+        fontSize: 12,
+        color: AppColors.textHint,
+      ),
+    );
+    if (vocSong + vocFlight + vocCall == 0) {
+      return sciText;
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        sciText,
+        const SizedBox(height: 4),
+        VocalizationCountsRow(
+          total: totalCount,
+          song: vocSong,
+          flightCall: vocFlight,
+          call: vocCall,
+        ),
+      ],
+    );
+  }
+
+  Widget? _buildHourHeaderSubtitle(
+    Map<String, dynamic> item,
+    int totalCount,
+  ) {
+    final vocSong = (item['voc_song'] as num?)?.toInt() ?? 0;
+    final vocFlight = (item['voc_flight_call'] as num?)?.toInt() ?? 0;
+    final vocCall = (item['voc_call'] as num?)?.toInt() ?? 0;
+    if (vocSong + vocFlight + vocCall == 0) {
+      return null;
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: VocalizationCountsRow(
+        total: totalCount,
+        song: vocSong,
+        flightCall: vocFlight,
+        call: vocCall,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -416,6 +472,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                             '$hour:00 - $hour:59',
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
+                          subtitle: _buildHourHeaderSubtitle(item, count),
                           trailing: Text(
                             l10n.detectionsCount(count),
                             style: TextStyle(
@@ -484,13 +541,10 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                             speciesName,
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
-                          subtitle: Text(
+                          subtitle: _buildSpeciesHeaderSubtitle(
                             sciName,
-                            style: TextStyle(
-                              fontStyle: FontStyle.italic,
-                              fontSize: 12,
-                              color: AppColors.textHint,
-                            ),
+                            item,
+                            count,
                           ),
                         ),
                       );
@@ -765,13 +819,10 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                       comName,
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    subtitle: Text(
+                    subtitle: _buildSpeciesHeaderSubtitle(
                       sciName,
-                      style: TextStyle(
-                        fontStyle: FontStyle.italic,
-                        fontSize: 12,
-                        color: AppColors.textHint,
-                      ),
+                      species,
+                      (count as num?)?.toInt() ?? 0,
                     ),
                   ),
                 );
@@ -1100,13 +1151,10 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                       comName,
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    subtitle: Text(
+                    subtitle: _buildSpeciesHeaderSubtitle(
                       sciName,
-                      style: TextStyle(
-                        fontStyle: FontStyle.italic,
-                        fontSize: 12,
-                        color: AppColors.textHint,
-                      ),
+                      species,
+                      (count as num?)?.toInt() ?? 0,
                     ),
                   ),
                 );

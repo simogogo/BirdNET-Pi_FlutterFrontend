@@ -676,6 +676,11 @@
   "wpVocMinConfHelp": "Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).",
   "vocalizationSong": "Song",
   "vocalizationFlightCall": "Flight Call",
-  "vocalizationCall": "Call"
+  "vocalizationCall": "Call",
+  "vocalizationAll": "All",
+  "vocalizationUnclassified": "Unclassified",
+  "vocalizationsInPeriod": "Vocalizations in period",
+  "timelineTotal": "Total",
+  "timelineByVocalization": "By vocalization"
 }
 

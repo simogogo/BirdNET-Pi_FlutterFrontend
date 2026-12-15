@@ -1633,4 +1633,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vocalizationCall => 'Richiamo';
+
+  @override
+  String get vocalizationAll => 'Tutte';
+
+  @override
+  String get vocalizationUnclassified => 'Non classificate';
+
+  @override
+  String get vocalizationsInPeriod => 'Vocalizzazioni nel periodo';
+
+  @override
+  String get timelineTotal => 'Totale';
+
+  @override
+  String get timelineByVocalization => 'Per vocalizzazione';
 }

@@ -867,10 +867,14 @@ class ApiService {
     required String species,
     String? startDate,
     String? endDate,
+    String? vocalization,
   }) async {
     final query = StringBuffer();
     if (startDate != null && startDate.isNotEmpty) query.write('start_date=$startDate');
     if (endDate != null && endDate.isNotEmpty) query.write('${query.isNotEmpty ? '&' : ''}end_date=$endDate');
+    if (vocalization != null && vocalization.isNotEmpty) {
+      query.write('${query.isNotEmpty ? '&' : ''}vocalization=${Uri.encodeQueryComponent(vocalization)}');
+    }
     
     final origin = Uri.base.origin;
     final sciNameEncoded = Uri.encodeComponent(species);

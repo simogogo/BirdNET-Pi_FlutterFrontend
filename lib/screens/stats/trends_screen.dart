@@ -19,6 +19,7 @@ import '../../services/api_service.dart';
 import 'trends_heatmap_widget.dart';
 import '../../widgets/timeline_chart_widget.dart';
 import '../../widgets/progressive_loader.dart';
+import '../../widgets/vocalization_badge.dart';
 
 class TrendsScreen extends ConsumerStatefulWidget {
   const TrendsScreen({super.key});
@@ -37,6 +38,8 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
   bool _showTemp = false;
   bool _showWind = false;
   bool _isFilterOpen = true;
+  String? _selectedVocalization;
+  bool _timelineByVocalization = false;
 
   @override
   void initState() {
@@ -55,6 +58,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
               species: _appliedSpecies!,
               startDate: DateFormat('yyyy-MM-dd').format(_appliedFromDate!),
               endDate: DateFormat('yyyy-MM-dd').format(_appliedToDate!),
+              vocalization: _selectedVocalization,
             )),
           )
         : null;
@@ -263,6 +267,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                                           endDate: DateFormat(
                                             'yyyy-MM-dd',
                                           ).format(_appliedToDate!),
+                                          vocalization: _selectedVocalization,
                                         )),
                                       );
                                     }
@@ -328,9 +333,15 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                                   return;
                                 }
                                 setState(() {
+                                  final speciesChanged =
+                                      _appliedSpecies != _selectedSpecies;
                                   _appliedSpecies = _selectedSpecies;
                                   _appliedFromDate = _fromDate;
                                   _appliedToDate = _toDate;
+                                  if (speciesChanged) {
+                                    _selectedVocalization = null;
+                                    _timelineByVocalization = false;
+                                  }
                                 });
                               },
                               icon: const Icon(Icons.search),
@@ -395,6 +406,23 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
         final dayNightCondition = data['day_night_condition'] ?? {};
         final dailyHourly = List<dynamic>.from(data['daily_hourly'] ?? []);
         final sunInfo = List<dynamic>.from(data['sun_info'] ?? []);
+        final vocCounts = Map<String, dynamic>.from(
+          data['vocalization_counts'] ?? const {},
+        );
+        final dailyByVoc = List<dynamic>.from(
+          data['daily_trend_by_vocalization'] ?? const [],
+        );
+        final int vocSong = (vocCounts['song'] as num?)?.toInt() ?? 0;
+        final int vocFlight = (vocCounts['flight_call'] as num?)?.toInt() ?? 0;
+        final int vocCall = (vocCounts['call'] as num?)?.toInt() ?? 0;
+        final int vocUnclass =
+            (vocCounts['unclassified'] as num?)?.toInt() ?? 0;
+        final bool hasVocData = (vocSong + vocFlight + vocCall) > 0;
+        final bool showStackedTimeline =
+            hasVocData &&
+            _selectedVocalization == null &&
+            _timelineByVocalization &&
+            dailyByVoc.isNotEmpty;
 
         return AnimatedOpacity(
           opacity: trendsAsync.isRefreshing ? 0.55 : 1.0,
@@ -467,6 +495,10 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                     periodStats: Map<String, dynamic>.from(stats),
                     dailyData: dailyData,
                   ),
+                  if (hasVocData) ...[
+                    const SizedBox(height: 16),
+                    _buildVocalizationSummaryCard(context, vocCounts),
+                  ],
                   const SizedBox(height: 24),
                   if (isDesktop)
                     IntrinsicHeight(
@@ -501,7 +533,11 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                     ),
                     child: Column(
                       children: [
-                        const SizedBox(height: 8),
+                        if (hasVocData && _selectedVocalization == null) ...[
+                          _buildTimelineModeToggle(context),
+                          const SizedBox(height: 8),
+                        ] else
+                          const SizedBox(height: 8),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -541,8 +577,25 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                             dailyData: dailyData,
                             showTemp: _showTemp,
                             showWind: _showWind,
+                            showByVocalization: showStackedTimeline,
+                            dailyVocalizationData: dailyByVoc,
+                            barColor: _selectedVocalization != null
+                                ? VocalizationBadge.colorFor(
+                                    _selectedVocalization!,
+                                  )
+                                : null,
                           ),
                         ),
+                        if (showStackedTimeline) ...[
+                          const SizedBox(height: 12),
+                          _buildVocalizationLegend(
+                            context,
+                            showSong: vocSong > 0,
+                            showFlight: vocFlight > 0,
+                            showCall: vocCall > 0,
+                            showUnclassified: vocUnclass > 0,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -567,6 +620,286 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
       },
       loading: () => CenteredLoadingIndicator(message: l10n.loading),
       error: (e, __) => Center(child: Text(l10n.errorMsgSimple(e.toString()))),
+    );
+  }
+
+  Widget _buildVocalizationSummaryCard(
+    BuildContext context,
+    Map<String, dynamic> vocCounts,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final int song = (vocCounts['song'] as num?)?.toInt() ?? 0;
+    final int flight = (vocCounts['flight_call'] as num?)?.toInt() ?? 0;
+    final int call = (vocCounts['call'] as num?)?.toInt() ?? 0;
+    final int unclass = (vocCounts['unclassified'] as num?)?.toInt() ?? 0;
+    final int total =
+        (vocCounts['total'] as num?)?.toInt() ??
+        (song + flight + call + unclass);
+    final int classified = song + flight + call;
+    if (classified == 0 || total == 0) return const SizedBox.shrink();
+
+    String pct(int count) => '${((count / total) * 100).round()}%';
+
+    Widget buildChip({
+      required String? value,
+      required String label,
+      IconData? icon,
+      required Color color,
+    }) {
+      final isSelected = _selectedVocalization == value;
+      return InkWell(
+        onTap: () {
+          setState(() {
+            if (value == null) {
+              _selectedVocalization = null;
+            } else if (_selectedVocalization == value) {
+              _selectedVocalization = null;
+            } else {
+              _selectedVocalization = value;
+            }
+          });
+        },
+        borderRadius: BorderRadius.circular(20),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? color.withValues(alpha: 0.24)
+                : AppColors.surface.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: isSelected
+                  ? color
+                  : color.withValues(alpha: 0.35),
+              width: isSelected ? 1.5 : 1.0,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 13, color: color),
+                const SizedBox(width: 5),
+              ],
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected ? color : AppColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.cardElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.divider.withValues(alpha: 0.15)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.graphic_eq_rounded,
+                size: 16,
+                color: AppColors.primaryLight,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.vocalizationsInPeriod,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+              Text(
+                '$classified / $total',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textHint,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          // Proportional horizontal stacked bar
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: SizedBox(
+              height: 10,
+              child: Row(
+                children: [
+                  if (song > 0)
+                    Expanded(
+                      flex: song,
+                      child: Container(color: VocalizationBadge.songColor),
+                    ),
+                  if (flight > 0)
+                    Expanded(
+                      flex: flight,
+                      child: Container(
+                        color: VocalizationBadge.flightCallColor,
+                      ),
+                    ),
+                  if (call > 0)
+                    Expanded(
+                      flex: call,
+                      child: Container(color: VocalizationBadge.callColor),
+                    ),
+                  if (unclass > 0)
+                    Expanded(
+                      flex: unclass,
+                      child: Container(
+                        color: VocalizationBadge.unclassifiedColor.withValues(
+                          alpha: 0.38,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              buildChip(
+                value: null,
+                label: '${l10n.vocalizationAll} ($total)',
+                color: AppColors.primaryLight,
+              ),
+              if (song > 0 || _selectedVocalization == 'song')
+                buildChip(
+                  value: 'song',
+                  icon: VocalizationBadge.iconFor('song'),
+                  label: '${l10n.vocalizationSong} ($song · ${pct(song)})',
+                  color: VocalizationBadge.songColor,
+                ),
+              if (flight > 0 || _selectedVocalization == 'flight_call')
+                buildChip(
+                  value: 'flight_call',
+                  icon: VocalizationBadge.iconFor('flight_call'),
+                  label:
+                      '${l10n.vocalizationFlightCall} ($flight · ${pct(flight)})',
+                  color: VocalizationBadge.flightCallColor,
+                ),
+              if (call > 0 || _selectedVocalization == 'call')
+                buildChip(
+                  value: 'call',
+                  icon: VocalizationBadge.iconFor('call'),
+                  label: '${l10n.vocalizationCall} ($call · ${pct(call)})',
+                  color: VocalizationBadge.callColor,
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTimelineModeToggle(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    Widget buildBtn(bool byVoc, String label) {
+      final active = _timelineByVocalization == byVoc;
+      return InkWell(
+        onTap: () => setState(() => _timelineByVocalization = byVoc),
+        borderRadius: BorderRadius.circular(16),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          decoration: BoxDecoration(
+            color: active
+                ? AppColors.primaryLight.withValues(alpha: 0.2)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+              color: active ? AppColors.primaryLight : AppColors.textSecondary,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: AppColors.surface.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.divider.withValues(alpha: 0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          buildBtn(false, l10n.timelineTotal),
+          buildBtn(true, l10n.timelineByVocalization),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVocalizationLegend(
+    BuildContext context, {
+    required bool showSong,
+    required bool showFlight,
+    required bool showCall,
+    required bool showUnclassified,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    Widget dot(Color color, String label) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary),
+          ),
+        ],
+      );
+    }
+
+    return Wrap(
+      spacing: 14,
+      runSpacing: 6,
+      alignment: WrapAlignment.center,
+      children: [
+        if (showSong) dot(VocalizationBadge.songColor, l10n.vocalizationSong),
+        if (showFlight)
+          dot(VocalizationBadge.flightCallColor, l10n.vocalizationFlightCall),
+        if (showCall) dot(VocalizationBadge.callColor, l10n.vocalizationCall),
+        if (showUnclassified)
+          dot(
+            VocalizationBadge.unclassifiedColor.withValues(alpha: 0.55),
+            l10n.vocalizationUnclassified,
+          ),
+      ],
     );
   }
 

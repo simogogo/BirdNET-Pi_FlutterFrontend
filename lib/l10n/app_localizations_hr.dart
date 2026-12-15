@@ -1624,4 +1624,19 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get vocalizationCall => 'Call';
+
+  @override
+  String get vocalizationAll => 'All';
+
+  @override
+  String get vocalizationUnclassified => 'Unclassified';
+
+  @override
+  String get vocalizationsInPeriod => 'Vocalizations in period';
+
+  @override
+  String get timelineTotal => 'Total';
+
+  @override
+  String get timelineByVocalization => 'By vocalization';
 }

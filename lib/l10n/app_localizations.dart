@@ -3145,6 +3145,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Call'**
   String get vocalizationCall;
+
+  /// No description provided for @vocalizationAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get vocalizationAll;
+
+  /// No description provided for @vocalizationUnclassified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclassified'**
+  String get vocalizationUnclassified;
+
+  /// No description provided for @vocalizationsInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocalizations in period'**
+  String get vocalizationsInPeriod;
+
+  /// No description provided for @timelineTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get timelineTotal;
+
+  /// No description provided for @timelineByVocalization.
+  ///
+  /// In en, this message translates to:
+  /// **'By vocalization'**
+  String get timelineByVocalization;
 }
 
 class _AppLocalizationsDelegate
