@@ -199,6 +199,7 @@ class ApiService {
     String? toDate,
     String? fromTime,
     String? toTime,
+    String? vocalization,
     String sort = 'occurrences',
   }) async {
     final url = ApiConfig.speciesByPeriod(
@@ -206,6 +207,7 @@ class ApiService {
       toDate: toDate,
       fromTime: fromTime,
       toTime: toTime,
+      vocalization: vocalization,
       sort: sort,
     );
     final response = await _dio.get(url);
@@ -295,6 +297,7 @@ class ApiService {
     String? fromTime,
     String? toTime,
     String? species,
+    String? vocalization,
     String sort = 'date',
     int? limit,
   }) async {
@@ -305,6 +308,7 @@ class ApiService {
       fromTime: fromTime,
       toTime: toTime,
       species: species,
+      vocalization: vocalization,
       sort: sort,
       limit: limit,
     );

@@ -65,6 +65,7 @@ class ApiConfig {
     String? toDate,
     String? fromTime,
     String? toTime,
+    String? vocalization,
     String sort = 'occurrences',
   }) {
     final params = <String, String>{'sort': sort};
@@ -72,6 +73,9 @@ class ApiConfig {
     if (toDate != null) params['to_date'] = toDate;
     if (fromTime != null) params['from_time'] = fromTime;
     if (toTime != null) params['to_time'] = toTime;
+    if (vocalization != null && vocalization.isNotEmpty) {
+      params['vocalization'] = vocalization;
+    }
     return _withParams('$baseUrl/api/v2/speciesbyperiod', params);
   }
 
@@ -83,6 +87,7 @@ class ApiConfig {
     String? fromTime,
     String? toTime,
     String? species,
+    String? vocalization,
     String sort = 'date',
     int? limit,
   }) {
@@ -93,6 +98,9 @@ class ApiConfig {
     if (fromTime != null) params['from_time'] = fromTime;
     if (toTime != null) params['to_time'] = toTime;
     if (species != null) params['species'] = species;
+    if (vocalization != null && vocalization.isNotEmpty) {
+      params['vocalization'] = vocalization;
+    }
     if (limit != null) params['limit'] = limit.toString();
     return _withParams('$baseUrl/api/v2/recordings', params);
   }

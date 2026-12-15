@@ -227,7 +227,13 @@ final speciesImageProvider = FutureProvider.family<Map<String, dynamic>?, String
 final speciesByPeriodProvider = FutureProvider.autoDispose
     .family<
       List<Map<String, dynamic>>,
-      ({String? fromDate, String? toDate, String? fromTime, String? toTime})
+      ({
+        String? fromDate,
+        String? toDate,
+        String? fromTime,
+        String? toTime,
+        String? vocalization,
+      })
     >((ref, range) async {
       ref.watch(recordingsRefreshTriggerProvider);
       final api = ref.watch(apiServiceProvider);
@@ -236,6 +242,7 @@ final speciesByPeriodProvider = FutureProvider.autoDispose
         toDate: range.toDate,
         fromTime: range.fromTime,
         toTime: range.toTime,
+        vocalization: range.vocalization,
         sort: 'name',
       );
     });
@@ -250,6 +257,7 @@ final recordingsForPeriodProvider = FutureProvider.autoDispose
         String? toDate,
         String? fromTime,
         String? toTime,
+        String? vocalization,
       })
     >((ref, args) async {
       ref.watch(recordingsRefreshTriggerProvider);
@@ -260,6 +268,7 @@ final recordingsForPeriodProvider = FutureProvider.autoDispose
         toDate: args.toDate,
         fromTime: args.fromTime,
         toTime: args.toTime,
+        vocalization: args.vocalization,
         sort: 'date',
         limit: 1500,
       );

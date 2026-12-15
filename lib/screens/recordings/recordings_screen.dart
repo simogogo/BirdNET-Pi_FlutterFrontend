@@ -50,6 +50,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
   late TimeOfDay _fromTime;
   late TimeOfDay _toTime;
   String? _selectedSpecies;
+  String? _selectedVocalization;
 
   // Applied filters (the ones actually used for fetching)
   late DateTime _appliedFromDate;
@@ -57,6 +58,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
   late TimeOfDay _appliedFromTime;
   late TimeOfDay _appliedToTime;
   String? _appliedSpecies;
+  String? _appliedVocalization;
 
   String _searchQuery = '';
   double _minConfidence = 0.0;
@@ -112,6 +114,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
     _appliedFromTime = _fromTime;
     _appliedToTime = _toTime;
     _appliedSpecies = _selectedSpecies;
+    _appliedVocalization = _selectedVocalization;
   }
 
   TimeOfDay _parseTime(String timeStr) {
@@ -998,6 +1001,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
         toDate: toDateStr,
         fromTime: fromTimeStr,
         toTime: toTimeStr,
+        vocalization: _appliedVocalization,
       )),
     );
     final isPeriodLoading =
@@ -1084,7 +1088,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                 final sciName = (species['Sci_Name'] ?? '').toString();
                 final count = species['Count'] ?? 0;
                 final groupKey =
-                    'byperiod_${fromDateStr}_${toDateStr}_${fromTimeStr}_${toTimeStr}_$sciName';
+                    'byperiod_${fromDateStr}_${toDateStr}_${fromTimeStr}_${toTimeStr}_${_appliedVocalization ?? 'all'}_$sciName';
 
                 final shouldAutoExpand =
                     (_searchQuery.isNotEmpty &&
@@ -1145,6 +1149,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                       toDate: toDateStr,
                       fromTime: fromTimeStr,
                       toTime: toTimeStr,
+                      vocalization: _appliedVocalization,
                     )),
                   );
                   _appendLazyRawRecordingsRows(
@@ -1424,6 +1429,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                                     toDate: toDateStr,
                                     fromTime: fromTimeStr,
                                     toTime: toTimeStr,
+                                    vocalization: _appliedVocalization,
                                   )),
                                 );
                               },
@@ -1485,6 +1491,13 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                               ),
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 10),
+
+                        // 3b. Vocalization filter chips
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: _buildPeriodVocalizationChips(l10n),
                         ),
 
                         // 4. Overnight indicator + Reset row
@@ -1585,6 +1598,90 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
     );
   }
 
+  Widget _buildPeriodVocalizationChips(AppLocalizations l10n) {
+    Widget buildChip({
+      required String? value,
+      required String label,
+      IconData? icon,
+      required Color color,
+    }) {
+      final isSelected = _appliedVocalization == value;
+      return InkWell(
+        onTap: () {
+          setState(() {
+            final next = (value != null && _appliedVocalization == value)
+                ? null
+                : value;
+            _selectedVocalization = next;
+            _appliedVocalization = next;
+          });
+        },
+        borderRadius: BorderRadius.circular(18),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? color.withValues(alpha: 0.22)
+                : AppColors.card.withValues(alpha: 0.85),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: isSelected ? color : color.withValues(alpha: 0.35),
+              width: isSelected ? 1.4 : 1.0,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 12.5, color: color),
+                const SizedBox(width: 4),
+              ],
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected ? color : AppColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        buildChip(
+          value: null,
+          label: l10n.vocalizationAll,
+          color: AppColors.primaryLight,
+        ),
+        buildChip(
+          value: 'song',
+          icon: VocalizationBadge.iconFor('song'),
+          label: l10n.vocalizationSong,
+          color: VocalizationBadge.songColor,
+        ),
+        buildChip(
+          value: 'flight_call',
+          icon: VocalizationBadge.iconFor('flight_call'),
+          label: l10n.vocalizationFlightCall,
+          color: VocalizationBadge.flightCallColor,
+        ),
+        buildChip(
+          value: 'call',
+          icon: VocalizationBadge.iconFor('call'),
+          label: l10n.vocalizationCall,
+          color: VocalizationBadge.callColor,
+        ),
+      ],
+    );
+  }
+
   void _resetPeriodFilters() {
     setState(() {
       _fromDate = DateTime.now().subtract(const Duration(days: 7));
@@ -1592,6 +1689,7 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
       _fromTime = const TimeOfDay(hour: 0, minute: 0);
       _toTime = const TimeOfDay(hour: 23, minute: 59);
       _selectedSpecies = null;
+      _selectedVocalization = null;
       _applyFilters();
     });
   }
