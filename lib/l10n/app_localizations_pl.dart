@@ -1608,4 +1608,19 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get v3ThreadsHelp =>
       'Liczba wątków CPU używanych przez interpreter TFLite BirdNET+ V3.0. Na Raspberry Pi 4 najlepszą wydajność bez wysycenia wszystkich 4 rdzeni dają 2 wątki (lub 1 dla minimalnego obciążenia/temperatury).';
+
+  @override
+  String get wpVocalizationEnabled =>
+      'WP Vocalization Tagging (Song / Flight Call / Call)';
+
+  @override
+  String get wpVocalizationEnabledSubtitle =>
+      'Uses the Western Palearctic ONNX cap on BirdNET+ V3.0 embeddings to tag detections as Song, Flight Call, or Call without altering species totals.';
+
+  @override
+  String get wpVocMinConf => 'Vocalization Min Confidence [0.35 - 0.95]';
+
+  @override
+  String get wpVocMinConfHelp =>
+      'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
 }

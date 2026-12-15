@@ -663,6 +663,10 @@
   "v3ChunkDuration": "Durata chunk (secondi)",
   "v3ChunkDurationHelp": "Durata della finestra audio analizzata da BirdNET+ V3.0. 3s offre maggiore risoluzione temporale; 5s riduce il carico CPU di circa il 40% su registrazioni da 15s (meno chunk per file).",
   "v3Threads": "Thread CPU",
-  "v3ThreadsHelp": "Numero di thread CPU usati dall'interprete TFLite per BirdNET+ V3.0. Su Raspberry Pi 4, 2 thread (o 1 per il minimo carico/temperatura) offrono la migliore efficienza senza saturare tutti e 4 i core."
+  "v3ThreadsHelp": "Numero di thread CPU usati dall'interprete TFLite per BirdNET+ V3.0. Su Raspberry Pi 4, 2 thread (o 1 per il minimo carico/temperatura) offrono la migliore efficienza senza saturare tutti e 4 i core.",
+  "wpVocalizationEnabled": "Etichettatura vocalizzazioni WP (Song / Flight Call / Call)",
+  "wpVocalizationEnabledSubtitle": "Usa il modello cappello ONNX del Paleartico Occidentale sugli embedding di BirdNET+ V3.0 per etichettare le rilevazioni come Song, Flight Call o Call senza alterare i conteggi specie.",
+  "wpVocMinConf": "Confidenza minima vocalizzazione [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Probabilità minima richiesta per assegnare un'etichetta vocale (Song, Flight Call, Call). Sotto questa soglia la rilevazione viene salvata senza etichetta vocale (consigliato: 0.65)."
 }
 

@@ -1,1 +1,127 @@
-{}
+{
+  "bg": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "de": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "el": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "es": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "et": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "fi": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "fr": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "hr": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "id": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "ja": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "nl": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "no": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "pl": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "pt": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "ro": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "ru": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "sl": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ],
+
+  "sv": [
+    "wpVocalizationEnabled",
+    "wpVocalizationEnabledSubtitle",
+    "wpVocMinConf",
+    "wpVocMinConfHelp"
+  ]
+}

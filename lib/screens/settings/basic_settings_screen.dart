@@ -152,7 +152,7 @@ class _BasicSettingsScreenState extends ConsumerState<BasicSettingsScreen> {
                   '2',
                   '1',
                 ),
-              if (_isV3Model(_config['MODEL']?.toString()))
+              if (_isV3Model(_config['MODEL']?.toString())) ...[
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12.0),
                   child: Row(
@@ -175,6 +175,45 @@ class _BasicSettingsScreenState extends ConsumerState<BasicSettingsScreen> {
                     ],
                   ),
                 ),
+                SwitchListTile(
+                  title: Text(
+                    AppLocalizations.of(context)!.wpVocalizationEnabled,
+                  ),
+                  subtitle: Text(
+                    AppLocalizations.of(context)!.wpVocalizationEnabledSubtitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  value: _config['WP_VOCALIZATION_ENABLED']?.toString() == '1',
+                  activeThumbColor: AppColors.primary,
+                  contentPadding: EdgeInsets.zero,
+                  onChanged: (bool value) {
+                    setState(() {
+                      _config['WP_VOCALIZATION_ENABLED'] = value ? '1' : '0';
+                    });
+                  },
+                ),
+                if (_config['WP_VOCALIZATION_ENABLED']?.toString() == '1')
+                  _buildTextField(
+                    AppLocalizations.of(context)!.wpVocMinConf,
+                    'WP_VOC_MIN_CONF',
+                    isNumber: true,
+                    helpText: AppLocalizations.of(context)!.wpVocMinConfHelp,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) return null;
+                      final n = double.tryParse(value.replaceFirst(',', '.'));
+                      if (n == null || n < 0.35 || n > 0.95) {
+                        return AppLocalizations.of(
+                          context,
+                        )!.invalidValueRange(0.35, 0.95);
+                      }
+                      return null;
+                    },
+                  ),
+                const SizedBox(height: 8),
+              ],
               if (_supportsSpeciesRange(_config['MODEL']?.toString())) ...[
                 _buildTextField(
                   AppLocalizations.of(
