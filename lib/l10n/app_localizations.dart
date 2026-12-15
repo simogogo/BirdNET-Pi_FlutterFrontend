@@ -3127,6 +3127,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).'**
   String get wpVocMinConfHelp;
+
+  /// No description provided for @vocalizationSong.
+  ///
+  /// In en, this message translates to:
+  /// **'Song'**
+  String get vocalizationSong;
+
+  /// No description provided for @vocalizationFlightCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight Call'**
+  String get vocalizationFlightCall;
+
+  /// No description provided for @vocalizationCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get vocalizationCall;
 }
 
 class _AppLocalizationsDelegate

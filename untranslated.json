@@ -3,125 +3,179 @@
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "de": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "el": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "es": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "et": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "fi": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "fr": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "hr": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "id": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "ja": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "nl": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "no": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "pl": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "pt": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "ro": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "ru": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "sl": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ],
 
   "sv": [
     "wpVocalizationEnabled",
     "wpVocalizationEnabledSubtitle",
     "wpVocMinConf",
-    "wpVocMinConfHelp"
+    "wpVocMinConfHelp",
+    "vocalizationSong",
+    "vocalizationFlightCall",
+    "vocalizationCall"
   ]
 }

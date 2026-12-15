@@ -1611,4 +1611,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wpVocMinConfHelp =>
       'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
+
+  @override
+  String get vocalizationSong => 'Song';
+
+  @override
+  String get vocalizationFlightCall => 'Flight Call';
+
+  @override
+  String get vocalizationCall => 'Call';
 }

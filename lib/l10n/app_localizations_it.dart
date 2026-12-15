@@ -1624,4 +1624,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get wpVocMinConfHelp =>
       'Probabilità minima richiesta per assegnare un\'etichetta vocale (Song, Flight Call, Call). Sotto questa soglia la rilevazione viene salvata senza etichetta vocale (consigliato: 0.65).';
+
+  @override
+  String get vocalizationSong => 'Canto';
+
+  @override
+  String get vocalizationFlightCall => 'In volo';
+
+  @override
+  String get vocalizationCall => 'Richiamo';
 }
