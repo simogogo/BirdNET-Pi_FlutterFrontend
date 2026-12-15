@@ -41,9 +41,9 @@ The desktop layout takes advantage of wider screens for multi-chart comparisons,
 
 ### Dashboard (Home)
 
-An at-a-glance overview of station activity: all-time detections, today's detections, last-hour count, daily and all-time species counts, followed by a live feed of recent detections with spectrogram thumbnails and confidence scores.
+An at-a-glance overview of station activity from top to bottom: all-time, daily, and last-hour counters, recent detections with spectrograms and confidence badges, the **24-hour species activity heatmap** with hourly Open-Meteo weather icons, the **Long Duration False Color Spectrogram (LDFCS)**, and the live **15-second Current Analysis** spectrogram.
 
-![Desktop Dashboard](docs/storyboard/home_desktop.png)
+![Full Desktop Dashboard](docs/storyboard/home_desktop.png)
 
 ### Recordings Archive
 
