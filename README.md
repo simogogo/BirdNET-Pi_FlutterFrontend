@@ -1,80 +1,167 @@
-# BirdNET-Pi_Flutter Frontend
-This repository contains the source code of a Flutter frontend for the BirdNET-Pi project
+<p align="center">
+  <strong>Please review the <a href="LICENSE">LICENSE</a> and upstream BirdNET-Pi terms before using this project.</strong><br/>
+  <strong>Non-commercial use only — this frontend is part of the BirdNET-Pi ecosystem and may not be used to build commercial products.</strong>
+</p>
+
+<h1 align="center">BirdNET-Pi Flutter Frontend</h1>
+
+<p align="center">
+  A modern, responsive <strong>Flutter Web</strong> interface for <a href="https://github.com/simogogo/BirdNET-Pi">BirdNET-Pi</a> — built for fast browsing across huge acoustic archives, deep species trend &amp; weather analytics, vocalization filtering, and comfortable field use on phones and tablets.
+</p>
+
+---
+
+## Overview
+
+This repository holds the Flutter source code behind the web interface bundled with [**simogogo/BirdNET-Pi**](https://github.com/simogogo/BirdNET-Pi). It talks directly to BirdNET-Pi's REST API (`/api/v2`) and replaces the legacy PHP pages for everyday monitoring while keeping direct links to low-level admin tools (phpSysInfo, Tiny File Manager, Adminer, and Web Terminal).
+
+### What It Brings to BirdNET-Pi
+
+- **Fully Responsive Design**: Adapts cleanly from wide desktop monitors down to phone screens, with smooth scrolling tuned for mobile Safari / iOS and virtualized progressive pagination (30 items at a time) for stations with hundreds of thousands of detections.
+- **BirdNET+ V3.0 & Vocalization Support**: Full UI controls for BirdNET+ V3.0 models, chunk duration, CPU threads, optional non-avian taxon groups, and the **Western Palearctic (WP) Vocalization ONNX cap** (`Song`, `Flight Call`, `Call`).
+- **20 Languages & Customizable Themes**: Built-in localization across 20 languages (`bg`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `id`, `it`, `ja`, `nl`, `no`, `pl`, `pt`, `ro`, `ru`, `sl`, `sv`) and user-selectable color themes.
+- **Rich Ecological & Weather Analytics**: Interactive daily/weekly/monthly charts with [Open-Meteo](https://open-meteo.com/) weather strips, Long Duration False Color Spectrograms (LDFCS), 24-hour polar Rose Charts, Day/Night Weather Radar, stacked vocalization timelines, and astronomical Sunrise/Sunset density heatmaps.
+- **Field-Ready Review & Citizen Science**: Instant audio playback, high-resolution spectrograms, species re-identification, file protection/locking, eBird daily export wizard, CSV exports, and asynchronous ZIP archive management.
+
+---
 
 ## Navigation & Discovery
 
-### Hamburger Menu (Drawer)
-The side drawer provides access to all major sections of the application, including live streams, statistics, logs, and system tools. It also includes dedicated sections for species management (Inclusion, Exclusion, and Whitelists).
-![Hamburger Menu](docs/storyboard/drawer.png)
+### Side Drawer
+
+The slide-out drawer puts every section within reach: Dashboard, My Species, Trends, Live Audio Stream, Live Spectrogram, Analysis Logs, Data Exports, Settings, System Tools, and dedicated editors for Species Inclusion, Exclusion, and Whitelists.
+
+![Navigation Drawer](docs/storyboard/drawer.png)
 
 ---
 
 ## Desktop Experience
 
-The desktop layout is designed for large-scale monitoring and data analysis.
+The desktop layout takes advantage of wider screens for multi-chart comparisons, weather grids, and fast archive inspection.
 
 ### Dashboard (Home)
-The primary overview featuring global statistics, species hourly distribution heatmap, and a scrollable list of recent detections.
-![Home Desktop](docs/storyboard/home_desktop.png)
 
-### Charts & Analytics
-Deep-dive into detection trends with multiple time horizons.
+An at-a-glance overview of station activity: all-time detections, today's detections, last-hour count, daily and all-time species counts, followed by a live feed of recent detections with spectrogram thumbnails and confidence scores.
 
-#### Daily View
-Shows the distribution of detections across the current day.
-![Charts Daily](docs/storyboard/charts_daily.png)
-
-#### Weekly View
-Provides a higher-level summary of the week's activity, comparing performance and species diversity.
-![Charts Weekly](docs/storyboard/charts_weekly.png)
+![Desktop Dashboard](docs/storyboard/home_desktop.png)
 
 ### Recordings Archive
-Access the historical database of all identified birds.
 
-#### By Date
-Grouped by calendar day for chronological review.
-![Recordings by Date](docs/storyboard/recordings_date.png)
+Browse detections across three dedicated views:
 
-#### By Species
-Aggregated by species to easily find all recordings of a specific bird.
-![Recordings by Species](docs/storyboard/recordings_species.png)
+- **By Date**: Step day by day, grouped either by **species** (with compact vocalization count pills `All | Song | Flight Call | Call` when classified) or chronologically **by hour**. Expanding a species loads detections progressively in batches of 30 with individual vocalization badges.
+- **By Species**: Search across your station's entire all-time species list with instant filtering and vocalization summaries.
+- **By Period**: Combine species autocomplete, date range, time-of-day window (including cross-midnight overnight ranges for nocturnal migration), and one-tap **vocalization filter chips** (`All`, `Song`, `Flight Call`, `Call`).
+
+| Recordings — By Date (Species Expanded) | Recordings — By Period (With Vocalization Filters) |
+| :---: | :---: |
+| ![Recordings By Date](docs/storyboard/recordings_date.png) | ![Recordings By Period](docs/storyboard/recordings_period.png) |
+
+### Species Trends & Weather Analytics
+
+Select any species and date range to explore behavioral and seasonal patterns:
+
+- **Species Header & Vocalizations in Period**: Displays species photo, all-time and period statistics, external reference links, and a proportional **Vocalizations in period** bar with interactive filter chips (`All`, `Song`, `Flight Call`, `Call`) that filter all four charts simultaneously.
+- **24-Hour Rose Chart & Day/Night Weather Profile**: Compare peak calling hours against a daytime vs. nocturnal weather radar and 6-condition impact grid (Clear, Cloudy, Fog, Rain, Snow, Thunderstorm).
+- **Daily Timeline & Sunrise/Sunset Heatmap**: Overlay daily average temperature and wind speed, toggle the daily bar chart between **Total** and **By vocalization** stacked bars, and inspect hourly activity density against calculated astronomical sunrise and sunset curves.
+
+![Trends Overview and Vocalization Breakdown](docs/storyboard/trends_overview.png)
+
+| 24h Rose Chart & Weather Radar | Stacked Daily Timeline & Density Heatmap |
+| :---: | :---: |
+| ![Trends Rose and Radar](docs/storyboard/trends_charts.png) | ![Trends Timeline and Heatmap](docs/storyboard/trends_timeline_heatmap.png) |
+
+### Charts & Reports
+
+Switch between **Daily**, **Weekly**, and **Monthly** views to review totals, percentage changes, newly detected species chips, hourly Open-Meteo weather icons (temperature, wind direction, and speed), full-species hourly heatmaps, and LDFCS charts.
+
+![Daily Charts and Weather Strip](docs/storyboard/charts_daily.png)
 
 ---
 
 ## Mobile Experience
 
-Optimized for 1:1 interaction and field use.
+Built for comfortable one-handed use in the garden or out in the field. Every section — Dashboard, Recordings, Trends, Charts, and Live Stream — reflows cleanly for narrow screens, and tapping any detection opens a full detail sheet with:
 
-### Mobile Dashboard
-A vertically optimized version of the dashboard that preserves all critical data in a compact format.
-![Home Mobile](docs/storyboard/home_mobile.png)
+- Species name, detection confidence, and vocalization tag with confidence score
+- High-resolution frequency/dBFS spectrogram
+- Integrated audio player for immediate verification
+- One-tap actions: **Delete**, **Change ID**, **Protect (Lock)**, and **Download**
 
-### Detection Detail Sheet
-When tapping on a detection, a full-height detail sheet slides up. It includes:
-- Species identification and confidence score.
-- High-resolution spectrogram visualization.
-- Integrated audio player for quick verification.
-- Quick actions: Delete, Change ID, Protect, and Download.
-![Detection Detail Sheet](docs/storyboard/detail_sheet_mobile.png)
+<p align="center">
+  <img src="docs/storyboard/home_mobile.png" width="23%" alt="Mobile Dashboard" />
+  <img src="docs/storyboard/recordings_mobile.png" width="23%" alt="Mobile Recordings" />
+  <img src="docs/storyboard/detail_sheet_mobile.png" width="23%" alt="Mobile Detection Detail Sheet" />
+  <img src="docs/storyboard/trends_mobile.png" width="23%" alt="Mobile Trends" />
+</p>
+
+---
 
 ## Configuration & System Management
 
-Access to these sections is restricted and requires authentication.
+Administrative views are protected by BirdNET-Pi's authentication layer (lock icon in the top bar).
 
 ### Basic Settings
-Core configuration including model selection, location coordinates (Site name, Latitude, Longitude), BirdWeather integration, and notification services (Apprise).
+
+Configure the active acoustic model (BirdNET+ V3.0 FP16 / Pruned, V2.4, 6K), optional WP Vocalization tagging and confidence threshold, chunk duration and CPU threads, non-avian taxon classes, station location, database language, BirdWeather token, and Apprise notifications.
+
 ![Basic Settings](docs/storyboard/settings_basic.png)
 
 ### Advanced Settings
-Fine-grained control over the BirdNET engine and system behavior:
-- **Recordings Privacy**: Threshold settings.
-- **Disk Space Management**: Automatic purging strategies.
-- **Audio Settings**: Device selection, channels, overlap, and recording/extraction lengths.
+
+Fine-tune privacy thresholds, automatic disk space purging, per-species clip limits, ALSA audio capture device, channels, overlap, recording/extraction durations, and RTSP audio sharing.
+
 ![Advanced Settings](docs/storyboard/settings_advanced.png)
 
 ### System Tools
-Real-time monitoring and administrative controls:
-- **System Status**: Branch information, uptime, disk usage, memory, and CPU temperature.
-- **System Controls**: Restart, Update, Shutdown, and Clear All Data.
-- **Other Utilities**: Access to System Info, File Manager, and Database Maintenance.
+
+Monitor Raspberry Pi branch/commit status, uptime, disk space, memory, and CPU temperature; restart services, trigger BirdNET-Pi updates, reboot or shut down safely; and jump directly into System Info (phpSysInfo), Tiny File Manager, and Database Maintenance (Adminer).
+
 ![System Tools](docs/storyboard/system_tools.png)
+
+---
+
+## Tech Stack
+
+- **Framework**: Flutter Web (Dart SDK `^3.11.0`)
+- **State Management & Routing**: `flutter_riverpod`, `go_router`
+- **Networking & Media**: `dio`, `just_audio`, `cached_network_image`, Web Audio API (live spectrogram)
+- **Data Visualization**: `fl_chart` + custom canvas painters (24h Rose Chart, Sunrise/Sunset Density Heatmap, Hourly Species Heatmap)
+- **Internationalization**: Flutter `gen-l10n` (`lib/l10n/app_*.arb`, 20 languages)
+
+---
+
+## Building & Deploying to BirdNET-Pi
+
+1. Install dependencies and regenerate localizations if you edited any `.arb` files:
+
+```bash
+flutter pub get
+flutter gen-l10n
+```
+
+2. Build the production Flutter Web bundle:
+
+```bash
+flutter build web
+```
+
+3. Compress `main.dart.js` into `main.dart.js.gz` (served automatically by BirdNET-Pi's Caddy server when present):
+
+```bash
+dart run tool/compress.dart
+```
+
+4. Copy the contents of `build/web/` into your `BirdNET-Pi/homepage/` directory **without deleting** BirdNET-Pi's own backend files (`index.php`, `views.php`, `style.css`, `images/`, `static/`).
+
+---
+
+## License & Credits
+
+This frontend is developed as part of the [**simogogo/BirdNET-Pi**](https://github.com/simogogo/BirdNET-Pi) fork and inherits the open-source, **non-commercial** spirit and terms of the BirdNET-Pi project:
+
+- Original BirdNET-Pi project by [**@mcguirepr89**](https://github.com/mcguirepr89/BirdNET-Pi) ([LICENSE](https://github.com/mcguirepr89/BirdNET-Pi/blob/main/LICENSE))
+- Upstream BirdNET-Pi maintenance by [**Nachtzuster**](https://github.com/Nachtzuster/BirdNET-Pi)
+- Underlying [BirdNET-Analyzer](https://github.com/kahst/BirdNET-Analyzer) acoustic models by [**@kahst**](https://github.com/kahst) (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>)
+
+Please review [LICENSE](LICENSE) before redistributing or modifying this repository.
