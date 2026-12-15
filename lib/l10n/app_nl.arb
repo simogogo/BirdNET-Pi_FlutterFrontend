@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Segmentduur (seconden)",
   "v3ChunkDurationHelp": "Lengte van het audiovenster geanalyseerd door BirdNET+ V3.0. 3s geeft hogere tijdsresolutie; 5s verlaagt het CPU-gebruik met ~40% bij opnamen van 15s (minder segmenten per bestand).",
   "v3Threads": "CPU-threads",
-  "v3ThreadsHelp": "Aantal CPU-threads gebruikt door de BirdNET+ V3.0 TFLite-interpreter. Op een Raspberry Pi 4 bieden 2 threads (of 1 voor minimale warmte/belasting) de beste efficiëntie zonder alle 4 cores te verzadigen."
+  "v3ThreadsHelp": "Aantal CPU-threads gebruikt door de BirdNET+ V3.0 TFLite-interpreter. Op een Raspberry Pi 4 bieden 2 threads (of 1 voor minimale warmte/belasting) de beste efficiëntie zonder alle 4 cores te verzadigen.",
+  "wpVocalizationEnabled": "WP-vocalisatietagging (Zang / Vluchtroep / Roep)",
+  "wpVocalizationEnabledSubtitle": "Gebruikt het West-Palearctische ONNX-model op BirdNET+ V3.0-embeddings om detecties te labelen als Zang, Vluchtroep of Roep zonder de soorttotalen te wijzigen.",
+  "wpVocMinConf": "Min. betrouwbaarheid vocalisatie [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Minimale waarschijnlijkheid vereist om een vocalisatielabel (Zang, Vluchtroep, Roep) toe te kennen. Onder deze drempel wordt de detectie zonder label opgeslagen (aanbevolen: 0.65).",
+  "vocalizationSong": "Zang",
+  "vocalizationFlightCall": "Vluchtroep",
+  "vocalizationCall": "Roep",
+  "vocalizationAll": "Alle",
+  "vocalizationUnclassified": "Niet geclassificeerd",
+  "vocalizationsInPeriod": "Vocalisaties in periode",
+  "timelineTotal": "Totaal",
+  "timelineByVocalization": "Per vocalisatie"
 }

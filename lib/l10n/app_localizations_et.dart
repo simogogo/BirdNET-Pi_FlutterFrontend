@@ -1601,40 +1601,40 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get wpVocalizationEnabled =>
-      'WP Vocalization Tagging (Song / Flight Call / Call)';
+      'WP häälitsuste märgendamine (Laul / Lennuhäälitsus / Häälitsus)';
 
   @override
   String get wpVocalizationEnabledSubtitle =>
-      'Uses the Western Palearctic ONNX cap on BirdNET+ V3.0 embeddings to tag detections as Song, Flight Call, or Call without altering species totals.';
+      'Kasutab Lääne-Palearktika ONNX mudelit BirdNET+ V3.0 embeddingutel, et märgendada tuvastused kui Laul, Lennuhäälitsus või Häälitsus ilma liikide koguarvu muutmata.';
 
   @override
-  String get wpVocMinConf => 'Vocalization Min Confidence [0.35 - 0.95]';
+  String get wpVocMinConf => 'Häälitsuse min. kindlus [0.35 - 0.95]';
 
   @override
   String get wpVocMinConfHelp =>
-      'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
+      'Minimaalne tõenäosus häälitsuse märgendi (Laul, Lennuhäälitsus, Häälitsus) määramiseks. Alla selle lävendi salvestatakse tuvastus ilma märgendita (soovitatav: 0.65).';
 
   @override
-  String get vocalizationSong => 'Song';
+  String get vocalizationSong => 'Laul';
 
   @override
-  String get vocalizationFlightCall => 'Flight Call';
+  String get vocalizationFlightCall => 'Lennuhäälitsus';
 
   @override
-  String get vocalizationCall => 'Call';
+  String get vocalizationCall => 'Häälitsus';
 
   @override
-  String get vocalizationAll => 'All';
+  String get vocalizationAll => 'Kõik';
 
   @override
-  String get vocalizationUnclassified => 'Unclassified';
+  String get vocalizationUnclassified => 'Klassifitseerimata';
 
   @override
-  String get vocalizationsInPeriod => 'Vocalizations in period';
+  String get vocalizationsInPeriod => 'Häälitsused perioodil';
 
   @override
-  String get timelineTotal => 'Total';
+  String get timelineTotal => 'Kokku';
 
   @override
-  String get timelineByVocalization => 'By vocalization';
+  String get timelineByVocalization => 'Häälitsuse järgi';
 }

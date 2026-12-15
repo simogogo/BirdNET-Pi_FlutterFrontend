@@ -235,27 +235,6 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
     );
   }
 
-  Widget? _buildHourHeaderSubtitle(
-    Map<String, dynamic> item,
-    int totalCount,
-  ) {
-    final vocSong = (item['voc_song'] as num?)?.toInt() ?? 0;
-    final vocFlight = (item['voc_flight_call'] as num?)?.toInt() ?? 0;
-    final vocCall = (item['voc_call'] as num?)?.toInt() ?? 0;
-    if (vocSong + vocFlight + vocCall == 0) {
-      return null;
-    }
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: VocalizationCountsRow(
-        total: totalCount,
-        song: vocSong,
-        flightCall: vocFlight,
-        call: vocCall,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -472,7 +451,6 @@ class _RecordingsScreenState extends ConsumerState<RecordingsScreen>
                             '$hour:00 - $hour:59',
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
-                          subtitle: _buildHourHeaderSubtitle(item, count),
                           trailing: Text(
                             l10n.detectionsCount(count),
                             style: TextStyle(

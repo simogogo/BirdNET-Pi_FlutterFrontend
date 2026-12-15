@@ -1562,41 +1562,40 @@ class AppLocalizationsJa extends AppLocalizations {
       'BirdNET+ V3.0 の TFLite インタープリターが使用するCPUスレッド数。Raspberry Pi 4 では、2スレッド（発熱・負荷最小なら1）が4コアすべてを飽和させずに最も効率的です。';
 
   @override
-  String get wpVocalizationEnabled =>
-      'WP Vocalization Tagging (Song / Flight Call / Call)';
+  String get wpVocalizationEnabled => 'WP鳴き声タグ付け（さえずり / 飛翔音 / 地鳴き）';
 
   @override
   String get wpVocalizationEnabledSubtitle =>
-      'Uses the Western Palearctic ONNX cap on BirdNET+ V3.0 embeddings to tag detections as Song, Flight Call, or Call without altering species totals.';
+      'BirdNET+ V3.0の埋め込みに西旧北区ONNXモデルを適用し、種別合計を変えずに検出をさえずり・飛翔音・地鳴きとしてタグ付けします。';
 
   @override
-  String get wpVocMinConf => 'Vocalization Min Confidence [0.35 - 0.95]';
+  String get wpVocMinConf => '鳴き声の最小信頼度 [0.35 - 0.95]';
 
   @override
   String get wpVocMinConfHelp =>
-      'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
+      '鳴き声タグ（さえずり・飛翔音・地鳴き）を付与するための最小確率。このしきい値未満ではタグなしで保存されます（推奨: 0.65）。';
 
   @override
-  String get vocalizationSong => 'Song';
+  String get vocalizationSong => 'さえずり';
 
   @override
-  String get vocalizationFlightCall => 'Flight Call';
+  String get vocalizationFlightCall => '飛翔音';
 
   @override
-  String get vocalizationCall => 'Call';
+  String get vocalizationCall => '地鳴き';
 
   @override
-  String get vocalizationAll => 'All';
+  String get vocalizationAll => 'すべて';
 
   @override
-  String get vocalizationUnclassified => 'Unclassified';
+  String get vocalizationUnclassified => '未分類';
 
   @override
-  String get vocalizationsInPeriod => 'Vocalizations in period';
+  String get vocalizationsInPeriod => '期間内の鳴き声';
 
   @override
-  String get timelineTotal => 'Total';
+  String get timelineTotal => '合計';
 
   @override
-  String get timelineByVocalization => 'By vocalization';
+  String get timelineByVocalization => '鳴き声別';
 }

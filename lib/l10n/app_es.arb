@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Duración del fragmento (segundos)",
   "v3ChunkDurationHelp": "Duración de la ventana de audio analizada por BirdNET+ V3.0. 3s ofrece mayor resolución temporal; 5s reduce el uso de CPU en ~40% en grabaciones de 15s (menos fragmentos por archivo).",
   "v3Threads": "Hilos de CPU",
-  "v3ThreadsHelp": "Número de hilos de CPU usados por el intérprete TFLite de BirdNET+ V3.0. En Raspberry Pi 4, 2 hilos (o 1 para mínima carga y temperatura) ofrecen la mejor eficiencia sin saturar los 4 núcleos."
+  "v3ThreadsHelp": "Número de hilos de CPU usados por el intérprete TFLite de BirdNET+ V3.0. En Raspberry Pi 4, 2 hilos (o 1 para mínima carga y temperatura) ofrecen la mejor eficiencia sin saturar los 4 núcleos.",
+  "wpVocalizationEnabled": "Etiquetado de vocalizaciones WP (Canto / Reclamo en vuelo / Reclamo)",
+  "wpVocalizationEnabledSubtitle": "Usa el modelo ONNX del Paleártico Occidental sobre los embeddings de BirdNET+ V3.0 para etiquetar detecciones como Canto, Reclamo en vuelo o Reclamo sin alterar los totales por especie.",
+  "wpVocMinConf": "Confianza mín. de vocalización [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Probabilidad mínima requerida para asignar una etiqueta de vocalización (Canto, Reclamo en vuelo, Reclamo). Por debajo de este umbral se guarda sin etiqueta (recomendado: 0.65).",
+  "vocalizationSong": "Canto",
+  "vocalizationFlightCall": "Reclamo en vuelo",
+  "vocalizationCall": "Reclamo",
+  "vocalizationAll": "Todas",
+  "vocalizationUnclassified": "Sin clasificar",
+  "vocalizationsInPeriod": "Vocalizaciones en el periodo",
+  "timelineTotal": "Total",
+  "timelineByVocalization": "Por vocalización"
 }

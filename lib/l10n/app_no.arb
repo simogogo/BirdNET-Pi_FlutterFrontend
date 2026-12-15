@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Segmentvarighet (sekunder)",
   "v3ChunkDurationHelp": "Lengden på lydvinduet analysert av BirdNET+ V3.0. 3s gir høyere tidsoppløsning; 5s reduserer CPU-bruken med ~40 % på 15s-opptak (færre segmenter per fil).",
   "v3Threads": "CPU-tråder",
-  "v3ThreadsHelp": "Antall CPU-tråder brukt av BirdNET+ V3.0 TFLite-tolken. På Raspberry Pi 4 gir 2 tråder (eller 1 for minimal varme/belastning) best effektivitet uten å mette alle 4 kjerner."
+  "v3ThreadsHelp": "Antall CPU-tråder brukt av BirdNET+ V3.0 TFLite-tolken. På Raspberry Pi 4 gir 2 tråder (eller 1 for minimal varme/belastning) best effektivitet uten å mette alle 4 kjerner.",
+  "wpVocalizationEnabled": "WP-vokaliseringstagging (Sang / Fluktlyd / Lokkelyd)",
+  "wpVocalizationEnabledSubtitle": "Bruker den vestpalearktiske ONNX-modellen på BirdNET+ V3.0-embeddings for å merke registreringer som Sang, Fluktlyd eller Lokkelyd uten å endre artstotaler.",
+  "wpVocMinConf": "Min. konfidens for vokalisering [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Minimum sannsynlighet som kreves for å tildele en vokaliseringstag (Sang, Fluktlyd, Lokkelyd). Under denne terskelen lagres registreringen uten tag (anbefalt: 0.65).",
+  "vocalizationSong": "Sang",
+  "vocalizationFlightCall": "Fluktlyd",
+  "vocalizationCall": "Lokkelyd",
+  "vocalizationAll": "Alle",
+  "vocalizationUnclassified": "Uklassifisert",
+  "vocalizationsInPeriod": "Vokaliseringer i perioden",
+  "timelineTotal": "Totalt",
+  "timelineByVocalization": "Per vokalisering"
 }

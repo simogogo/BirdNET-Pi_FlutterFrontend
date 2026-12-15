@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Durasi Potongan (detik)",
   "v3ChunkDurationHelp": "Panjang jendela audio yang dianalisis oleh BirdNET+ V3.0. 3 dtk memberikan resolusi waktu lebih tinggi; 5 dtk mengurangi penggunaan CPU ~40% pada rekaman 15 dtk (lebih sedikit potongan per file).",
   "v3Threads": "Thread CPU",
-  "v3ThreadsHelp": "Jumlah thread CPU yang digunakan interpreter TFLite BirdNET+ V3.0. Di Raspberry Pi 4, 2 thread (atau 1 untuk panas/beban minimum) memberikan efisiensi terbaik tanpa memenuhi keempat core."
+  "v3ThreadsHelp": "Jumlah thread CPU yang digunakan interpreter TFLite BirdNET+ V3.0. Di Raspberry Pi 4, 2 thread (atau 1 untuk panas/beban minimum) memberikan efisiensi terbaik tanpa memenuhi keempat core.",
+  "wpVocalizationEnabled": "Penandaan Vokalisasi WP (Kicauan / Panggilan terbang / Panggilan)",
+  "wpVocalizationEnabledSubtitle": "Menggunakan model ONNX Palearktik Barat pada embedding BirdNET+ V3.0 untuk menandai deteksi sebagai Kicauan, Panggilan terbang, atau Panggilan tanpa mengubah total spesies.",
+  "wpVocMinConf": "Keyakinan Min. Vokalisasi [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Probabilitas minimum yang diperlukan untuk memberikan label vokalisasi (Kicauan, Panggilan terbang, Panggilan). Di bawah ambang ini deteksi disimpan tanpa label (disarankan: 0.65).",
+  "vocalizationSong": "Kicauan",
+  "vocalizationFlightCall": "Panggilan terbang",
+  "vocalizationCall": "Panggilan",
+  "vocalizationAll": "Semua",
+  "vocalizationUnclassified": "Belum diklasifikasi",
+  "vocalizationsInPeriod": "Vokalisasi pada periode",
+  "timelineTotal": "Total",
+  "timelineByVocalization": "Per vokalisasi"
 }

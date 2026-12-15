@@ -663,5 +663,17 @@
   "v3ChunkDuration": "チャンク長（秒）",
   "v3ChunkDurationHelp": "BirdNET+ V3.0 が解析する音声ウィンドウの長さ。3秒は時間分解能が高く、5秒は15秒録音でのCPU使用率を約40%削減します（ファイルあたりのチャンク数が減少）。",
   "v3Threads": "CPUスレッド数",
-  "v3ThreadsHelp": "BirdNET+ V3.0 の TFLite インタープリターが使用するCPUスレッド数。Raspberry Pi 4 では、2スレッド（発熱・負荷最小なら1）が4コアすべてを飽和させずに最も効率的です。"
+  "v3ThreadsHelp": "BirdNET+ V3.0 の TFLite インタープリターが使用するCPUスレッド数。Raspberry Pi 4 では、2スレッド（発熱・負荷最小なら1）が4コアすべてを飽和させずに最も効率的です。",
+  "wpVocalizationEnabled": "WP鳴き声タグ付け（さえずり / 飛翔音 / 地鳴き）",
+  "wpVocalizationEnabledSubtitle": "BirdNET+ V3.0の埋め込みに西旧北区ONNXモデルを適用し、種別合計を変えずに検出をさえずり・飛翔音・地鳴きとしてタグ付けします。",
+  "wpVocMinConf": "鳴き声の最小信頼度 [0.35 - 0.95]",
+  "wpVocMinConfHelp": "鳴き声タグ（さえずり・飛翔音・地鳴き）を付与するための最小確率。このしきい値未満ではタグなしで保存されます（推奨: 0.65）。",
+  "vocalizationSong": "さえずり",
+  "vocalizationFlightCall": "飛翔音",
+  "vocalizationCall": "地鳴き",
+  "vocalizationAll": "すべて",
+  "vocalizationUnclassified": "未分類",
+  "vocalizationsInPeriod": "期間内の鳴き声",
+  "timelineTotal": "合計",
+  "timelineByVocalization": "鳴き声別"
 }

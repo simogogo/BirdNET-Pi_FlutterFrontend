@@ -141,7 +141,7 @@ final recordingsForSpeciesProvider = FutureProvider.autoDispose
     .family<List<Map<String, dynamic>>, String>((ref, species) async {
       ref.watch(recordingsRefreshTriggerProvider);
       final api = ref.watch(apiServiceProvider);
-      return api.getRecordings(species: species, sort: 'date', limit: 100);
+      return api.getRecordings(species: species, sort: 'date', limit: 500);
     });
 
 /// Provider per il dettaglio arricchito di una specie (info, trend, image)
@@ -261,7 +261,7 @@ final recordingsForPeriodProvider = FutureProvider.autoDispose
         fromTime: args.fromTime,
         toTime: args.toTime,
         sort: 'date',
-        limit: 200,
+        limit: 1500,
       );
     });
 

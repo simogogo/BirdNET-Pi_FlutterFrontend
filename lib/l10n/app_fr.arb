@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Durée des segments (secondes)",
   "v3ChunkDurationHelp": "Durée de la fenêtre audio analysée par BirdNET+ V3.0. 3s offre une meilleure résolution temporelle ; 5s réduit l'utilisation CPU d'environ 40 % sur les enregistrements de 15s (moins de segments par fichier).",
   "v3Threads": "Threads CPU",
-  "v3ThreadsHelp": "Nombre de threads CPU utilisés par l'interpréteur TFLite de BirdNET+ V3.0. Sur Raspberry Pi 4, 2 threads (ou 1 pour une charge/chaleur minimale) offrent la meilleure efficacité sans saturer les 4 cœurs."
+  "v3ThreadsHelp": "Nombre de threads CPU utilisés par l'interpréteur TFLite de BirdNET+ V3.0. Sur Raspberry Pi 4, 2 threads (ou 1 pour une charge/chaleur minimale) offrent la meilleure efficacité sans saturer les 4 cœurs.",
+  "wpVocalizationEnabled": "Étiquetage vocal WP (Chant / Cri en vol / Cri)",
+  "wpVocalizationEnabledSubtitle": "Utilise le modèle ONNX du Paléarctique occidental sur les embeddings BirdNET+ V3.0 pour étiqueter les détections en Chant, Cri en vol ou Cri sans modifier les totaux par espèce.",
+  "wpVocMinConf": "Confiance min. de vocalisation [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Probabilité minimale requise pour attribuer une étiquette vocale (Chant, Cri en vol, Cri). En dessous de ce seuil, la détection est enregistrée sans étiquette (recommandé : 0.65).",
+  "vocalizationSong": "Chant",
+  "vocalizationFlightCall": "Cri en vol",
+  "vocalizationCall": "Cri",
+  "vocalizationAll": "Toutes",
+  "vocalizationUnclassified": "Non classées",
+  "vocalizationsInPeriod": "Vocalisations sur la période",
+  "timelineTotal": "Total",
+  "timelineByVocalization": "Par vocalisation"
 }

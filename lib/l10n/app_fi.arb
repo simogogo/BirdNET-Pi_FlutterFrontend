@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Lohkon kesto (sekuntia)",
   "v3ChunkDurationHelp": "BirdNET+ V3.0:n analysoiman ääni-ikkunan pituus. 3s tarjoaa tarkemman ajallisen erottelun; 5s vähentää suoritinkuormaa ~40 % 15s tallenteilla (vähemmän lohkoja tiedostoa kohti).",
   "v3Threads": "CPU-säikeet",
-  "v3ThreadsHelp": "BirdNET+ V3.0 TFLite-tulkin käyttämien CPU-säikeiden määrä. Raspberry Pi 4:llä 2 säiettä (tai 1 mahdollisimman pientä lämpöä/kuormaa varten) tarjoaa parhaan hyötysuhteen kuormittamatta kaikkia 4 ydintä täyteen."
+  "v3ThreadsHelp": "BirdNET+ V3.0 TFLite-tulkin käyttämien CPU-säikeiden määrä. Raspberry Pi 4:llä 2 säiettä (tai 1 mahdollisimman pientä lämpöä/kuormaa varten) tarjoaa parhaan hyötysuhteen kuormittamatta kaikkia 4 ydintä täyteen.",
+  "wpVocalizationEnabled": "WP-ääntelyluokittelu (Laulu / Lentoääni / Kutsuääni)",
+  "wpVocalizationEnabledSubtitle": "Käyttää länsipalearktista ONNX-mallia BirdNET+ V3.0 -upotuksilla merkitäkseen havainnot Lauluksi, Lentoääneksi tai Kutsuääneksi muuttamatta lajikohtaisia kokonaismääriä.",
+  "wpVocMinConf": "Ääntelyn vähimmäisvarmuus [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Vähimmäistodennäköisyys ääntelytunnisteen (Laulu, Lentoääni, Kutsuääni) antamiseen. Tämän rajan alle jäävät havainnot tallennetaan ilman tunnistetta (suositus: 0.65).",
+  "vocalizationSong": "Laulu",
+  "vocalizationFlightCall": "Lentoääni",
+  "vocalizationCall": "Kutsuääni",
+  "vocalizationAll": "Kaikki",
+  "vocalizationUnclassified": "Luokittelemattomat",
+  "vocalizationsInPeriod": "Ääntelyt jaksolla",
+  "timelineTotal": "Yhteensä",
+  "timelineByVocalization": "Ääntelyn mukaan"
 }

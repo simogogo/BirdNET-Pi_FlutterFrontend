@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Durata segmentului (secunde)",
   "v3ChunkDurationHelp": "Lungimea ferestrei audio analizate de BirdNET+ V3.0. 3s oferă rezoluție temporală mai mare; 5s reduce utilizarea CPU cu ~40% la înregistrări de 15s (mai puține segmente per fișier).",
   "v3Threads": "Fire CPU (Threads)",
-  "v3ThreadsHelp": "Numărul de fire CPU utilizate de interpretorul TFLite BirdNET+ V3.0. Pe Raspberry Pi 4, 2 fire (sau 1 pentru încălzire/încărcare minimă) oferă cea mai bună eficiență fără a satura toate cele 4 nuclee."
+  "v3ThreadsHelp": "Numărul de fire CPU utilizate de interpretorul TFLite BirdNET+ V3.0. Pe Raspberry Pi 4, 2 fire (sau 1 pentru încălzire/încărcare minimă) oferă cea mai bună eficiență fără a satura toate cele 4 nuclee.",
+  "wpVocalizationEnabled": "Etichetare vocalizări WP (Cântec / Strigăt în zbor / Strigăt)",
+  "wpVocalizationEnabledSubtitle": "Folosește modelul ONNX pentru Palearctica de Vest pe embedding-urile BirdNET+ V3.0 pentru a eticheta detecțiile ca Cântec, Strigăt în zbor sau Strigăt fără a modifica totalurile speciilor.",
+  "wpVocMinConf": "Încredere min. vocalizare [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Probabilitatea minimă necesară pentru a atribui o etichetă vocală (Cântec, Strigăt în zbor, Strigăt). Sub acest prag detecția este salvată fără etichetă (recomandat: 0.65).",
+  "vocalizationSong": "Cântec",
+  "vocalizationFlightCall": "Strigăt în zbor",
+  "vocalizationCall": "Strigăt",
+  "vocalizationAll": "Toate",
+  "vocalizationUnclassified": "Neclasificate",
+  "vocalizationsInPeriod": "Vocalizări în perioadă",
+  "timelineTotal": "Total",
+  "timelineByVocalization": "După vocalizare"
 }

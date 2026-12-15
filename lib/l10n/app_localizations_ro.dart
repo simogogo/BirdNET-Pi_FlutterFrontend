@@ -1618,40 +1618,40 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get wpVocalizationEnabled =>
-      'WP Vocalization Tagging (Song / Flight Call / Call)';
+      'Etichetare vocalizări WP (Cântec / Strigăt în zbor / Strigăt)';
 
   @override
   String get wpVocalizationEnabledSubtitle =>
-      'Uses the Western Palearctic ONNX cap on BirdNET+ V3.0 embeddings to tag detections as Song, Flight Call, or Call without altering species totals.';
+      'Folosește modelul ONNX pentru Palearctica de Vest pe embedding-urile BirdNET+ V3.0 pentru a eticheta detecțiile ca Cântec, Strigăt în zbor sau Strigăt fără a modifica totalurile speciilor.';
 
   @override
-  String get wpVocMinConf => 'Vocalization Min Confidence [0.35 - 0.95]';
+  String get wpVocMinConf => 'Încredere min. vocalizare [0.35 - 0.95]';
 
   @override
   String get wpVocMinConfHelp =>
-      'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
+      'Probabilitatea minimă necesară pentru a atribui o etichetă vocală (Cântec, Strigăt în zbor, Strigăt). Sub acest prag detecția este salvată fără etichetă (recomandat: 0.65).';
 
   @override
-  String get vocalizationSong => 'Song';
+  String get vocalizationSong => 'Cântec';
 
   @override
-  String get vocalizationFlightCall => 'Flight Call';
+  String get vocalizationFlightCall => 'Strigăt în zbor';
 
   @override
-  String get vocalizationCall => 'Call';
+  String get vocalizationCall => 'Strigăt';
 
   @override
-  String get vocalizationAll => 'All';
+  String get vocalizationAll => 'Toate';
 
   @override
-  String get vocalizationUnclassified => 'Unclassified';
+  String get vocalizationUnclassified => 'Neclasificate';
 
   @override
-  String get vocalizationsInPeriod => 'Vocalizations in period';
+  String get vocalizationsInPeriod => 'Vocalizări în perioadă';
 
   @override
   String get timelineTotal => 'Total';
 
   @override
-  String get timelineByVocalization => 'By vocalization';
+  String get timelineByVocalization => 'După vocalizare';
 }

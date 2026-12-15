@@ -1621,40 +1621,40 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wpVocalizationEnabled =>
-      'WP Vocalization Tagging (Song / Flight Call / Call)';
+      'Etiquetado de vocalizaciones WP (Canto / Reclamo en vuelo / Reclamo)';
 
   @override
   String get wpVocalizationEnabledSubtitle =>
-      'Uses the Western Palearctic ONNX cap on BirdNET+ V3.0 embeddings to tag detections as Song, Flight Call, or Call without altering species totals.';
+      'Usa el modelo ONNX del Paleártico Occidental sobre los embeddings de BirdNET+ V3.0 para etiquetar detecciones como Canto, Reclamo en vuelo o Reclamo sin alterar los totales por especie.';
 
   @override
-  String get wpVocMinConf => 'Vocalization Min Confidence [0.35 - 0.95]';
+  String get wpVocMinConf => 'Confianza mín. de vocalización [0.35 - 0.95]';
 
   @override
   String get wpVocMinConfHelp =>
-      'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
+      'Probabilidad mínima requerida para asignar una etiqueta de vocalización (Canto, Reclamo en vuelo, Reclamo). Por debajo de este umbral se guarda sin etiqueta (recomendado: 0.65).';
 
   @override
-  String get vocalizationSong => 'Song';
+  String get vocalizationSong => 'Canto';
 
   @override
-  String get vocalizationFlightCall => 'Flight Call';
+  String get vocalizationFlightCall => 'Reclamo en vuelo';
 
   @override
-  String get vocalizationCall => 'Call';
+  String get vocalizationCall => 'Reclamo';
 
   @override
-  String get vocalizationAll => 'All';
+  String get vocalizationAll => 'Todas';
 
   @override
-  String get vocalizationUnclassified => 'Unclassified';
+  String get vocalizationUnclassified => 'Sin clasificar';
 
   @override
-  String get vocalizationsInPeriod => 'Vocalizations in period';
+  String get vocalizationsInPeriod => 'Vocalizaciones en el periodo';
 
   @override
   String get timelineTotal => 'Total';
 
   @override
-  String get timelineByVocalization => 'By vocalization';
+  String get timelineByVocalization => 'Por vocalización';
 }

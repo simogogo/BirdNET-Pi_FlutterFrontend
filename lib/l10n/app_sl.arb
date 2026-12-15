@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Trajanje odseka (sekunde)",
   "v3ChunkDurationHelp": "Dolžina zvočnega okna, ki ga analizira BirdNET+ V3.0. 3s nudi večjo časovno ločljivost; 5s zmanjša obremenitev CPE za ~40 % pri 15s posnetkih (manj odsekov na datoteko).",
   "v3Threads": "Niti CPE",
-  "v3ThreadsHelp": "Število niti CPE, ki jih uporablja tolmač TFLite za BirdNET+ V3.0. Na Raspberry Pi 4 2 niti (ali 1 za najmanjše segrevanje/obremenitev) nudita najboljšo učinkovitost brez nasičenja vseh 4 jeder."
+  "v3ThreadsHelp": "Število niti CPE, ki jih uporablja tolmač TFLite za BirdNET+ V3.0. Na Raspberry Pi 4 2 niti (ali 1 za najmanjše segrevanje/obremenitev) nudita najboljšo učinkovitost brez nasičenja vseh 4 jeder.",
+  "wpVocalizationEnabled": "WP označevanje oglašanj (Petje / Klic v letu / Klic)",
+  "wpVocalizationEnabledSubtitle": "Uporablja zahodnopalearktični model ONNX na vložitvah BirdNET+ V3.0 za označevanje zaznav kot Petje, Klic v letu ali Klic brez spreminjanja skupnega števila vrst.",
+  "wpVocMinConf": "Min. zanesljivost oglašanja [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Najmanjša verjetnost za dodelitev oznake oglašanja (Petje, Klic v letu, Klic). Pod tem pragom se zaznava shrani brez oznake (priporočeno: 0.65).",
+  "vocalizationSong": "Petje",
+  "vocalizationFlightCall": "Klic v letu",
+  "vocalizationCall": "Klic",
+  "vocalizationAll": "Vse",
+  "vocalizationUnclassified": "Neklasificirano",
+  "vocalizationsInPeriod": "Oglašanja v obdobju",
+  "timelineTotal": "Skupaj",
+  "timelineByVocalization": "Po vrsti oglašanja"
 }

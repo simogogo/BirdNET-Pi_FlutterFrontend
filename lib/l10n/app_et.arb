@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Lõigu pikkus (sekundites)",
   "v3ChunkDurationHelp": "BirdNET+ V3.0 analüüsitava heliakenna pikkus. 3s annab suurema ajalise lahutusvõime; 5s vähendab 15s salvestustel protsessori koormust ~40% (vähem lõike faili kohta).",
   "v3Threads": "CPU lõimed",
-  "v3ThreadsHelp": "BirdNET+ V3.0 TFLite interpretaatori kasutatavate CPU lõimede arv. Raspberry Pi 4 peal pakub 2 lõime (või 1 minimaalse kuumuse/koormuse jaoks) parimat tõhusust kõiki 4 tuuma küllastamata."
+  "v3ThreadsHelp": "BirdNET+ V3.0 TFLite interpretaatori kasutatavate CPU lõimede arv. Raspberry Pi 4 peal pakub 2 lõime (või 1 minimaalse kuumuse/koormuse jaoks) parimat tõhusust kõiki 4 tuuma küllastamata.",
+  "wpVocalizationEnabled": "WP häälitsuste märgendamine (Laul / Lennuhäälitsus / Häälitsus)",
+  "wpVocalizationEnabledSubtitle": "Kasutab Lääne-Palearktika ONNX mudelit BirdNET+ V3.0 embeddingutel, et märgendada tuvastused kui Laul, Lennuhäälitsus või Häälitsus ilma liikide koguarvu muutmata.",
+  "wpVocMinConf": "Häälitsuse min. kindlus [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Minimaalne tõenäosus häälitsuse märgendi (Laul, Lennuhäälitsus, Häälitsus) määramiseks. Alla selle lävendi salvestatakse tuvastus ilma märgendita (soovitatav: 0.65).",
+  "vocalizationSong": "Laul",
+  "vocalizationFlightCall": "Lennuhäälitsus",
+  "vocalizationCall": "Häälitsus",
+  "vocalizationAll": "Kõik",
+  "vocalizationUnclassified": "Klassifitseerimata",
+  "vocalizationsInPeriod": "Häälitsused perioodil",
+  "timelineTotal": "Kokku",
+  "timelineByVocalization": "Häälitsuse järgi"
 }

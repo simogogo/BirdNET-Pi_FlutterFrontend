@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Chunk-Dauer (Sekunden)",
   "v3ChunkDurationHelp": "Länge des von BirdNET+ V3.0 analysierten Audiofensters. 3s bietet eine höhere zeitliche Auflösung; 5s reduziert die CPU-Auslastung bei 15s-Aufnahmen um ~40% (weniger Chunks pro Datei).",
   "v3Threads": "CPU-Threads",
-  "v3ThreadsHelp": "Anzahl der CPU-Threads für den BirdNET+ V3.0 TFLite-Interpreter. Auf dem Raspberry Pi 4 bieten 2 Threads (oder 1 für minimale Wärme/Last) die beste Effizienz, ohne alle 4 Kerne auszulasten."
+  "v3ThreadsHelp": "Anzahl der CPU-Threads für den BirdNET+ V3.0 TFLite-Interpreter. Auf dem Raspberry Pi 4 bieten 2 Threads (oder 1 für minimale Wärme/Last) die beste Effizienz, ohne alle 4 Kerne auszulasten.",
+  "wpVocalizationEnabled": "WP-Lautäußerungs-Tagging (Gesang / Flugruf / Ruf)",
+  "wpVocalizationEnabledSubtitle": "Nutzt das Westpaläarktis-ONNX-Modell auf BirdNET+ V3.0-Embeddings, um Erkennungen als Gesang, Flugruf oder Ruf zu kennzeichnen, ohne die Artensummen zu verändern.",
+  "wpVocMinConf": "Min. Konfidenz für Lautäußerung [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Erforderliche Mindestwahrscheinlichkeit für ein Lautäußerungs-Tag (Gesang, Flugruf, Ruf). Darunter wird die Erkennung ohne Tag gespeichert (empfohlen: 0.65).",
+  "vocalizationSong": "Gesang",
+  "vocalizationFlightCall": "Flugruf",
+  "vocalizationCall": "Ruf",
+  "vocalizationAll": "Alle",
+  "vocalizationUnclassified": "Nicht klassifiziert",
+  "vocalizationsInPeriod": "Lautäußerungen im Zeitraum",
+  "timelineTotal": "Gesamt",
+  "timelineByVocalization": "Nach Lautäußerung"
 }

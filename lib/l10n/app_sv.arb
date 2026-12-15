@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Segmentlängd (sekunder)",
   "v3ChunkDurationHelp": "Längd på ljudfönstret som analyseras av BirdNET+ V3.0. 3s ger högre tidsupplösning; 5s minskar CPU-användningen med ~40 % på 15s-inspelningar (färre segment per fil).",
   "v3Threads": "CPU-trådar",
-  "v3ThreadsHelp": "Antal CPU-trådar som används av TFLite-tolken för BirdNET+ V3.0. På Raspberry Pi 4 ger 2 trådar (eller 1 för minimal värme/belastning) bäst effektivitet utan att mätta alla 4 kärnor."
+  "v3ThreadsHelp": "Antal CPU-trådar som används av TFLite-tolken för BirdNET+ V3.0. På Raspberry Pi 4 ger 2 trådar (eller 1 för minimal värme/belastning) bäst effektivitet utan att mätta alla 4 kärnor.",
+  "wpVocalizationEnabled": "WP-lätetaggning (Sång / Flyktläte / Läte)",
+  "wpVocalizationEnabledSubtitle": "Använder den västpalearktiska ONNX-modellen på BirdNET+ V3.0-embeddings för att märka detektioner som Sång, Flyktläte eller Läte utan att ändra arttotalerna.",
+  "wpVocMinConf": "Min. konfidens för läte [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Minsta sannolikhet som krävs för att tilldela en lätetagg (Sång, Flyktläte, Läte). Under denna gräns sparas detektionen utan tagg (rekommenderat: 0.65).",
+  "vocalizationSong": "Sång",
+  "vocalizationFlightCall": "Flyktläte",
+  "vocalizationCall": "Läte",
+  "vocalizationAll": "Alla",
+  "vocalizationUnclassified": "Oklassificerade",
+  "vocalizationsInPeriod": "Läten under perioden",
+  "timelineTotal": "Totalt",
+  "timelineByVocalization": "Per lätestyp"
 }

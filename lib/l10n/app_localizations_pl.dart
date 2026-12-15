@@ -1611,40 +1611,40 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get wpVocalizationEnabled =>
-      'WP Vocalization Tagging (Song / Flight Call / Call)';
+      'Tagowanie wokalizacji WP (Śpiew / Głos w locie / Głos)';
 
   @override
   String get wpVocalizationEnabledSubtitle =>
-      'Uses the Western Palearctic ONNX cap on BirdNET+ V3.0 embeddings to tag detections as Song, Flight Call, or Call without altering species totals.';
+      'Używa modelu ONNX dla Zachodniej Palearktyki na embeddingach BirdNET+ V3.0 do oznaczania detekcji jako Śpiew, Głos w locie lub Głos bez zmiany sum gatunków.';
 
   @override
-  String get wpVocMinConf => 'Vocalization Min Confidence [0.35 - 0.95]';
+  String get wpVocMinConf => 'Min. pewność wokalizacji [0.35 - 0.95]';
 
   @override
   String get wpVocMinConfHelp =>
-      'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
+      'Minimalne prawdopodobieństwo wymagane do przypisania etykiety wokalizacji (Śpiew, Głos w locie, Głos). Poniżej tego progu detekcja jest zapisywana bez etykiety (zalecane: 0.65).';
 
   @override
-  String get vocalizationSong => 'Song';
+  String get vocalizationSong => 'Śpiew';
 
   @override
-  String get vocalizationFlightCall => 'Flight Call';
+  String get vocalizationFlightCall => 'Głos w locie';
 
   @override
-  String get vocalizationCall => 'Call';
+  String get vocalizationCall => 'Głos';
 
   @override
-  String get vocalizationAll => 'All';
+  String get vocalizationAll => 'Wszystkie';
 
   @override
-  String get vocalizationUnclassified => 'Unclassified';
+  String get vocalizationUnclassified => 'Niesklasyfikowane';
 
   @override
-  String get vocalizationsInPeriod => 'Vocalizations in period';
+  String get vocalizationsInPeriod => 'Wokalizacje w okresie';
 
   @override
-  String get timelineTotal => 'Total';
+  String get timelineTotal => 'Razem';
 
   @override
-  String get timelineByVocalization => 'By vocalization';
+  String get timelineByVocalization => 'Wg wokalizacji';
 }

@@ -1614,40 +1614,40 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get wpVocalizationEnabled =>
-      'WP Vocalization Tagging (Song / Flight Call / Call)';
+      'Ετικέτες φωνητικών WP (Τραγούδι / Κάλεσμα πτήσης / Κάλεσμα)';
 
   @override
   String get wpVocalizationEnabledSubtitle =>
-      'Uses the Western Palearctic ONNX cap on BirdNET+ V3.0 embeddings to tag detections as Song, Flight Call, or Call without altering species totals.';
+      'Χρησιμοποιεί το μοντέλο ONNX Δυτικής Παλαιαρκτικής στα embeddings του BirdNET+ V3.0 για ετικετοποίηση ανιχνεύσεων ως Τραγούδι, Κάλεσμα πτήσης ή Κάλεσμα χωρίς αλλαγή στα σύνολα ειδών.';
 
   @override
-  String get wpVocMinConf => 'Vocalization Min Confidence [0.35 - 0.95]';
+  String get wpVocMinConf => 'Ελάχ. εμπιστοσύνη φωνητικών [0.35 - 0.95]';
 
   @override
   String get wpVocMinConfHelp =>
-      'Minimum probability required to assign a vocalization tag (Song, Flight Call, Call). Below this threshold the detection is saved without a vocalization label (recommended: 0.65).';
+      'Ελάχιστη πιθανότητα που απαιτείται για ανάθεση ετικέτας φωνητικού (Τραγούδι, Κάλεσμα πτήσης, Κάλεσμα). Κάτω από αυτό το όριο η ανίχνευση αποθηκεύεται χωρίς ετικέτα (προτεινόμενο: 0.65).';
 
   @override
-  String get vocalizationSong => 'Song';
+  String get vocalizationSong => 'Τραγούδι';
 
   @override
-  String get vocalizationFlightCall => 'Flight Call';
+  String get vocalizationFlightCall => 'Κάλεσμα πτήσης';
 
   @override
-  String get vocalizationCall => 'Call';
+  String get vocalizationCall => 'Κάλεσμα';
 
   @override
-  String get vocalizationAll => 'All';
+  String get vocalizationAll => 'Όλες';
 
   @override
-  String get vocalizationUnclassified => 'Unclassified';
+  String get vocalizationUnclassified => 'Αταξινόμητες';
 
   @override
-  String get vocalizationsInPeriod => 'Vocalizations in period';
+  String get vocalizationsInPeriod => 'Φωνητικά στην περίοδο';
 
   @override
-  String get timelineTotal => 'Total';
+  String get timelineTotal => 'Σύνολο';
 
   @override
-  String get timelineByVocalization => 'By vocalization';
+  String get timelineByVocalization => 'Ανά φωνητικό τύπο';
 }

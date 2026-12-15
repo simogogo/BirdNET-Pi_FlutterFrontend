@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Trajanje isječka (sekunde)",
   "v3ChunkDurationHelp": "Duljina zvučnog prozora koji analizira BirdNET+ V3.0. 3s daje veću vremensku razlučivost; 5s smanjuje opterećenje procesora za ~40% na snimkama od 15s (manje isječaka po datoteci).",
   "v3Threads": "CPU niti",
-  "v3ThreadsHelp": "Broj CPU niti koje koristi BirdNET+ V3.0 TFLite interpreter. Na Raspberry Pi 4, 2 niti (ili 1 za minimalno zagrijavanje/opterećenje) nude najbolju učinkovitost bez zasićenja svih 4 jezgri."
+  "v3ThreadsHelp": "Broj CPU niti koje koristi BirdNET+ V3.0 TFLite interpreter. Na Raspberry Pi 4, 2 niti (ili 1 za minimalno zagrijavanje/opterećenje) nude najbolju učinkovitost bez zasićenja svih 4 jezgri.",
+  "wpVocalizationEnabled": "WP označavanje vokalizacija (Pjev / Zov u letu / Zov)",
+  "wpVocalizationEnabledSubtitle": "Koristi zapadnopalearktički ONNX model na BirdNET+ V3.0 embeddingima za označavanje detekcija kao Pjev, Zov u letu ili Zov bez promjene ukupnog broja vrsta.",
+  "wpVocMinConf": "Min. pouzdanost vokalizacije [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Minimalna vjerojatnost potrebna za dodjelu oznake vokalizacije (Pjev, Zov u letu, Zov). Ispod ovog praga detekcija se sprema bez oznake (preporučeno: 0.65).",
+  "vocalizationSong": "Pjev",
+  "vocalizationFlightCall": "Zov u letu",
+  "vocalizationCall": "Zov",
+  "vocalizationAll": "Sve",
+  "vocalizationUnclassified": "Neklasificirano",
+  "vocalizationsInPeriod": "Vokalizacije u razdoblju",
+  "timelineTotal": "Ukupno",
+  "timelineByVocalization": "Po vokalizaciji"
 }

@@ -663,5 +663,17 @@
   "v3ChunkDuration": "Długość fragmentu (sekundy)",
   "v3ChunkDurationHelp": "Długość okna audio analizowanego przez BirdNET+ V3.0. 3s daje wyższą rozdzielczość czasową; 5s zmniejsza zużycie CPU o ~40% dla nagrań 15s (mniej fragmentów na plik).",
   "v3Threads": "Wątki CPU",
-  "v3ThreadsHelp": "Liczba wątków CPU używanych przez interpreter TFLite BirdNET+ V3.0. Na Raspberry Pi 4 najlepszą wydajność bez wysycenia wszystkich 4 rdzeni dają 2 wątki (lub 1 dla minimalnego obciążenia/temperatury)."
+  "v3ThreadsHelp": "Liczba wątków CPU używanych przez interpreter TFLite BirdNET+ V3.0. Na Raspberry Pi 4 najlepszą wydajność bez wysycenia wszystkich 4 rdzeni dają 2 wątki (lub 1 dla minimalnego obciążenia/temperatury).",
+  "wpVocalizationEnabled": "Tagowanie wokalizacji WP (Śpiew / Głos w locie / Głos)",
+  "wpVocalizationEnabledSubtitle": "Używa modelu ONNX dla Zachodniej Palearktyki na embeddingach BirdNET+ V3.0 do oznaczania detekcji jako Śpiew, Głos w locie lub Głos bez zmiany sum gatunków.",
+  "wpVocMinConf": "Min. pewność wokalizacji [0.35 - 0.95]",
+  "wpVocMinConfHelp": "Minimalne prawdopodobieństwo wymagane do przypisania etykiety wokalizacji (Śpiew, Głos w locie, Głos). Poniżej tego progu detekcja jest zapisywana bez etykiety (zalecane: 0.65).",
+  "vocalizationSong": "Śpiew",
+  "vocalizationFlightCall": "Głos w locie",
+  "vocalizationCall": "Głos",
+  "vocalizationAll": "Wszystkie",
+  "vocalizationUnclassified": "Niesklasyfikowane",
+  "vocalizationsInPeriod": "Wokalizacje w okresie",
+  "timelineTotal": "Razem",
+  "timelineByVocalization": "Wg wokalizacji"
 }
