@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Belum diklasifikasi",
   "vocalizationsInPeriod": "Vokalisasi pada periode",
   "timelineTotal": "Total",
-  "timelineByVocalization": "Per vokalisasi"
+  "timelineByVocalization": "Per vokalisasi",
+  "geoFilterEnabled": "Filter Geografis & Musiman (Geomodel)",
+  "geoFilterEnabledSubtitle": "Menyaring deteksi berdasarkan koordinat dan minggu dalam setahun. Matikan untuk melewati geomodel sambil tetap menyimpan koordinat asli untuk cuaca, matahari terbit/terbenam, dan ekspor."
 }

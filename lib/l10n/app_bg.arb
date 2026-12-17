@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Некласифицирани",
   "vocalizationsInPeriod": "Вокализации за периода",
   "timelineTotal": "Общо",
-  "timelineByVocalization": "По вокализация"
+  "timelineByVocalization": "По вокализация",
+  "geoFilterEnabled": "Географски и сезонен филтър (Geomodel)",
+  "geoFilterEnabledSubtitle": "Филтрира детекциите по вашите координати и седмицата от годината. Изключете, за да пропуснете геомодела, като запазите реалните координати за време, изгрев/залез и експорти."
 }

@@ -1637,4 +1637,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Häälitsuse järgi';
+
+  @override
+  String get geoFilterEnabled =>
+      'Geograafiline ja hooajaline filter (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtreerib tuvastusi koordinaatide ja aasta nädala põhjal. Lülita välja levikumudeli eiramiseks, säilitades tegelikud koordinaadid ilma, päikesetõusu/-loojangu ja ekspordi jaoks.';
 }

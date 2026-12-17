@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Niesklasyfikowane",
   "vocalizationsInPeriod": "Wokalizacje w okresie",
   "timelineTotal": "Razem",
-  "timelineByVocalization": "Wg wokalizacji"
+  "timelineByVocalization": "Wg wokalizacji",
+  "geoFilterEnabled": "Filtr geograficzny i sezonowy (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtruje detekcje według współrzędnych i tygodnia roku. Wyłącz, aby pominąć geomodel przy zachowaniu rzeczywistych współrzędnych dla pogody, wschodów/zachodów słońca i eksportów."
 }

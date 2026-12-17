@@ -1647,4 +1647,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Wg wokalizacji';
+
+  @override
+  String get geoFilterEnabled => 'Filtr geograficzny i sezonowy (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtruje detekcje według współrzędnych i tygodnia roku. Wyłącz, aby pominąć geomodel przy zachowaniu rzeczywistych współrzędnych dla pogody, wschodów/zachodów słońca i eksportów.';
 }

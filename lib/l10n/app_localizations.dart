@@ -3175,6 +3175,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By vocalization'**
   String get timelineByVocalization;
+
+  /// No description provided for @geoFilterEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Geographic & Seasonal Filter (Geomodel)'**
+  String get geoFilterEnabled;
+
+  /// No description provided for @geoFilterEnabledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter detections using your coordinates and week of the year. Turn off to bypass the range model while keeping real coordinates for weather, sunrise/sunset, and exports.'**
+  String get geoFilterEnabledSubtitle;
 }
 
 class _AppLocalizationsDelegate

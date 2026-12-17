@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Oklassificerade",
   "vocalizationsInPeriod": "Läten under perioden",
   "timelineTotal": "Totalt",
-  "timelineByVocalization": "Per lätestyp"
+  "timelineByVocalization": "Per lätestyp",
+  "geoFilterEnabled": "Geografiskt och säsongsfilter (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtrerar detektioner efter dina koordinater och veckonummer. Stäng av för att hoppa över geomodellen men behålla riktiga koordinater för väder, soluppgång/solnedgång och export."
 }

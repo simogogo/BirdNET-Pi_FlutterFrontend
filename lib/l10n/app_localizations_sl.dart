@@ -1641,4 +1641,11 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Po vrsti oglašanja';
+
+  @override
+  String get geoFilterEnabled => 'Geografski in sezonski filter (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtrira zaznave glede na vaše koordinate in teden v letu. Izklopite za izpust geomodela ob ohranitvi pravih koordinat za vreme, sončni vzhod/zahod in izvoze.';
 }

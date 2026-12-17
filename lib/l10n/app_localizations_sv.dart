@@ -1638,4 +1638,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Per lätestyp';
+
+  @override
+  String get geoFilterEnabled => 'Geografiskt och säsongsfilter (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtrerar detektioner efter dina koordinater och veckonummer. Stäng av för att hoppa över geomodellen men behålla riktiga koordinater för väder, soluppgång/solnedgång och export.';
 }

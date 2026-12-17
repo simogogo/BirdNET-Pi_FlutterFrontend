@@ -215,42 +215,64 @@ class _BasicSettingsScreenState extends ConsumerState<BasicSettingsScreen> {
                 const SizedBox(height: 8),
               ],
               if (_supportsSpeciesRange(_config['MODEL']?.toString())) ...[
-                _buildTextField(
-                  AppLocalizations.of(
-                    context,
-                  )!.speciesOccurrenceFrequencyThreshold,
-                  'SF_THRESH',
-                  isNumber: true,
-                  helpText:
-                      AppLocalizations.of(context)!.sfThreshHelpExtended +
-                      '\n\n' +
-                      (_config['MODEL'] == 'BirdNET_6K_GLOBAL_MODEL'
-                          ? AppLocalizations.of(context)!
-                              .sfThreshTesterLegacyHint
-                          : AppLocalizations.of(context)!.sfThreshTesterHint),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) return null;
-                    final n = double.tryParse(value.replaceFirst(',', '.'));
-                    if (n == null || n < 0.0005 || n > 0.99) {
-                      return AppLocalizations.of(context)!
-                          .invalidValueRange(0.0005, 0.99);
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 8),
-                ElevatedButton.icon(
-                  onPressed: () => _showSpeciesTesterDialog(),
-                  icon: const Icon(Icons.science_outlined),
-                  label: Text(AppLocalizations.of(context)!.speciesListTester),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                SwitchListTile(
+                  title: Text(
+                    AppLocalizations.of(context)!.geoFilterEnabled,
+                  ),
+                  subtitle: Text(
+                    AppLocalizations.of(context)!.geoFilterEnabledSubtitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
                     ),
                   ),
+                  value: _config['GEO_FILTER_ENABLED']?.toString() != '0',
+                  activeThumbColor: AppColors.primary,
+                  contentPadding: EdgeInsets.zero,
+                  onChanged: (bool value) {
+                    setState(() {
+                      _config['GEO_FILTER_ENABLED'] = value ? '1' : '0';
+                    });
+                  },
                 ),
+                if (_config['GEO_FILTER_ENABLED']?.toString() != '0') ...[
+                  _buildTextField(
+                    AppLocalizations.of(
+                      context,
+                    )!.speciesOccurrenceFrequencyThreshold,
+                    'SF_THRESH',
+                    isNumber: true,
+                    helpText:
+                        AppLocalizations.of(context)!.sfThreshHelpExtended +
+                        '\n\n' +
+                        (_config['MODEL'] == 'BirdNET_6K_GLOBAL_MODEL'
+                            ? AppLocalizations.of(context)!
+                                .sfThreshTesterLegacyHint
+                            : AppLocalizations.of(context)!.sfThreshTesterHint),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) return null;
+                      final n = double.tryParse(value.replaceFirst(',', '.'));
+                      if (n == null || n < 0.0005 || n > 0.99) {
+                        return AppLocalizations.of(context)!
+                            .invalidValueRange(0.0005, 0.99);
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  ElevatedButton.icon(
+                    onPressed: () => _showSpeciesTesterDialog(),
+                    icon: const Icon(Icons.science_outlined),
+                    label: Text(AppLocalizations.of(context)!.speciesListTester),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                ],
               ],
               if (_isV3Model(_config['MODEL']?.toString())) ...[
                 const SizedBox(height: 16),

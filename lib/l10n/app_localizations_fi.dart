@@ -1640,4 +1640,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Ääntelyn mukaan';
+
+  @override
+  String get geoFilterEnabled =>
+      'Maantieteellinen ja vuodenaikasuodatin (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Suodattaa havainnot koordinaattien ja vuoden viikon perusteella. Poista käytöstä ohittaaksesi levinneisyysmallin säilyttäen todelliset koordinaatit säälle, auringonnousulle/-laskulle ja vienneille.';
 }

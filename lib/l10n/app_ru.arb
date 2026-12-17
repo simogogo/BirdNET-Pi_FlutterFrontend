@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Без классификации",
   "vocalizationsInPeriod": "Вокализации за период",
   "timelineTotal": "Всего",
-  "timelineByVocalization": "По типу вокализации"
+  "timelineByVocalization": "По типу вокализации",
+  "geoFilterEnabled": "Географический и сезонный фильтр (Geomodel)",
+  "geoFilterEnabledSubtitle": "Фильтрует обнаружения по координатам и неделе года. Отключите, чтобы обойти геомодель, сохранив реальные координаты для погоды, восхода/заката и экспорта."
 }

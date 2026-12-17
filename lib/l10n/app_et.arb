@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Klassifitseerimata",
   "vocalizationsInPeriod": "Häälitsused perioodil",
   "timelineTotal": "Kokku",
-  "timelineByVocalization": "Häälitsuse järgi"
+  "timelineByVocalization": "Häälitsuse järgi",
+  "geoFilterEnabled": "Geograafiline ja hooajaline filter (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtreerib tuvastusi koordinaatide ja aasta nädala põhjal. Lülita välja levikumudeli eiramiseks, säilitades tegelikud koordinaadid ilma, päikesetõusu/-loojangu ja ekspordi jaoks."
 }

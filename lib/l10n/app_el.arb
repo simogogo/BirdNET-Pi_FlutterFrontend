@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Αταξινόμητες",
   "vocalizationsInPeriod": "Φωνητικά στην περίοδο",
   "timelineTotal": "Σύνολο",
-  "timelineByVocalization": "Ανά φωνητικό τύπο"
+  "timelineByVocalization": "Ανά φωνητικό τύπο",
+  "geoFilterEnabled": "Γεωγραφικό & εποχικό φίλτρο (Geomodel)",
+  "geoFilterEnabledSubtitle": "Φιλτράρει τις ανιχνεύσεις με βάση τις συντεταγμένες και την εβδομάδα του έτους. Απενεργοποιήστε το για παράκαμψη του geomodel διατηρώντας τις πραγματικές συντεταγμένες για καιρό, ανατολή/δύση και εξαγωγές."
 }

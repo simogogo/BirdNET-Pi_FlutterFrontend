@@ -1654,4 +1654,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Nach Lautäußerung';
+
+  @override
+  String get geoFilterEnabled => 'Geografischer & saisonaler Filter (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtert Erkennungen anhand Ihrer Koordinaten und der Kalenderwoche. Deaktivieren, um das Verbreitungsmodell zu umgehen, während reale Koordinaten für Wetter, Sonnenauf-/untergang und Exporte erhalten bleiben.';
 }

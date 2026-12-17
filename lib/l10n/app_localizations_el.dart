@@ -1650,4 +1650,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Ανά φωνητικό τύπο';
+
+  @override
+  String get geoFilterEnabled => 'Γεωγραφικό & εποχικό φίλτρο (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Φιλτράρει τις ανιχνεύσεις με βάση τις συντεταγμένες και την εβδομάδα του έτους. Απενεργοποιήστε το για παράκαμψη του geomodel διατηρώντας τις πραγματικές συντεταγμένες για καιρό, ανατολή/δύση και εξαγωγές.';
 }

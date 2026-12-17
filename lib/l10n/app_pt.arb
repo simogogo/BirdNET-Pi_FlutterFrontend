@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Não classificadas",
   "vocalizationsInPeriod": "Vocalizações no período",
   "timelineTotal": "Total",
-  "timelineByVocalization": "Por vocalização"
+  "timelineByVocalization": "Por vocalização",
+  "geoFilterEnabled": "Filtro geográfico e sazonal (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtra deteções usando as suas coordenadas e a semana do ano. Desative para ignorar o geomodelo mantendo as coordenadas reais para meteorologia, nascer/pôr do sol e exportações."
 }

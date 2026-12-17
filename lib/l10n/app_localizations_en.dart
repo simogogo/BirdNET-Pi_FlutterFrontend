@@ -1635,4 +1635,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'By vocalization';
+
+  @override
+  String get geoFilterEnabled => 'Geographic & Seasonal Filter (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filter detections using your coordinates and week of the year. Turn off to bypass the range model while keeping real coordinates for weather, sunrise/sunset, and exports.';
 }

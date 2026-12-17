@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Nicht klassifiziert",
   "vocalizationsInPeriod": "Lautäußerungen im Zeitraum",
   "timelineTotal": "Gesamt",
-  "timelineByVocalization": "Nach Lautäußerung"
+  "timelineByVocalization": "Nach Lautäußerung",
+  "geoFilterEnabled": "Geografischer & saisonaler Filter (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtert Erkennungen anhand Ihrer Koordinaten und der Kalenderwoche. Deaktivieren, um das Verbreitungsmodell zu umgehen, während reale Koordinaten für Wetter, Sonnenauf-/untergang und Exporte erhalten bleiben."
 }

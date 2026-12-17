@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Neklasificirano",
   "vocalizationsInPeriod": "Oglašanja v obdobju",
   "timelineTotal": "Skupaj",
-  "timelineByVocalization": "Po vrsti oglašanja"
+  "timelineByVocalization": "Po vrsti oglašanja",
+  "geoFilterEnabled": "Geografski in sezonski filter (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtrira zaznave glede na vaše koordinate in teden v letu. Izklopite za izpust geomodela ob ohranitvi pravih koordinat za vreme, sončni vzhod/zahod in izvoze."
 }

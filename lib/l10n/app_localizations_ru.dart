@@ -1647,4 +1647,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'По типу вокализации';
+
+  @override
+  String get geoFilterEnabled => 'Географический и сезонный фильтр (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Фильтрует обнаружения по координатам и неделе года. Отключите, чтобы обойти геомодель, сохранив реальные координаты для погоды, восхода/заката и экспорта.';
 }

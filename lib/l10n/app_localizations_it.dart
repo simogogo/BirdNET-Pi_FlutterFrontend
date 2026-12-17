@@ -1648,4 +1648,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Per vocalizzazione';
+
+  @override
+  String get geoFilterEnabled => 'Filtro geografico e stagionale (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtra le rilevazioni in base a coordinate e settimana dell\'anno. Disattivalo per escludere il geomodel mantenendo coordinate reali per meteo, alba/tramonto ed esportazioni.';
 }

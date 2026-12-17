@@ -675,6 +675,7 @@
   "vocalizationUnclassified": "Non classificate",
   "vocalizationsInPeriod": "Vocalizzazioni nel periodo",
   "timelineTotal": "Totale",
-  "timelineByVocalization": "Per vocalizzazione"
+  "timelineByVocalization": "Per vocalizzazione",
+  "geoFilterEnabled": "Filtro geografico e stagionale (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtra le rilevazioni in base a coordinate e settimana dell'anno. Disattivalo per escludere il geomodel mantenendo coordinate reali per meteo, alba/tramonto ed esportazioni."
 }
-

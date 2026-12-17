@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Uklassifisert",
   "vocalizationsInPeriod": "Vokaliseringer i perioden",
   "timelineTotal": "Totalt",
-  "timelineByVocalization": "Per vokalisering"
+  "timelineByVocalization": "Per vokalisering",
+  "geoFilterEnabled": "Geografisk og sesongbasert filter (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtrerer registreringer basert på koordinater og uke i året. Slå av for å omgå utbredelsesmodellen mens ekte koordinater beholdes for vær, soloppgang/solnedgang og eksport."
 }

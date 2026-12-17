@@ -1598,4 +1598,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get timelineByVocalization => '鳴き声別';
+
+  @override
+  String get geoFilterEnabled => '地理・季節フィルター（Geomodel）';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      '緯度経度と年の週に基づいて検出を絞り込みます。オフにすると天気・日の出/日の入り・エクスポート用の実座標を保ったまま分布モデルを無効化できます。';
 }

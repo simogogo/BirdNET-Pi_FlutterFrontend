@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "未分類",
   "vocalizationsInPeriod": "期間内の鳴き声",
   "timelineTotal": "合計",
-  "timelineByVocalization": "鳴き声別"
+  "timelineByVocalization": "鳴き声別",
+  "geoFilterEnabled": "地理・季節フィルター（Geomodel）",
+  "geoFilterEnabledSubtitle": "緯度経度と年の週に基づいて検出を絞り込みます。オフにすると天気・日の出/日の入り・エクスポート用の実座標を保ったまま分布モデルを無効化できます。"
 }

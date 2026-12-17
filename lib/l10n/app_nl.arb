@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Niet geclassificeerd",
   "vocalizationsInPeriod": "Vocalisaties in periode",
   "timelineTotal": "Totaal",
-  "timelineByVocalization": "Per vocalisatie"
+  "timelineByVocalization": "Per vocalisatie",
+  "geoFilterEnabled": "Geografisch & seizoensfilter (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtert detecties op basis van uw coördinaten en de week van het jaar. Schakel uit om het verspreidingsmodel over te slaan terwijl echte coördinaten behouden blijven voor weer, zonsopgang/-ondergang en exports."
 }

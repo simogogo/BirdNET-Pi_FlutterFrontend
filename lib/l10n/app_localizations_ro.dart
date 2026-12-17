@@ -1654,4 +1654,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'După vocalizare';
+
+  @override
+  String get geoFilterEnabled => 'Filtru geografic și sezonier (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtrează detecțiile folosind coordonatele și săptămâna din an. Dezactivați pentru a ignora geomodelul păstrând coordonatele reale pentru vreme, răsărit/apus și exporturi.';
 }

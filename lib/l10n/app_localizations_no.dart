@@ -1632,4 +1632,11 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Per vokalisering';
+
+  @override
+  String get geoFilterEnabled => 'Geografisk og sesongbasert filter (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtrerer registreringer basert på koordinater og uke i året. Slå av for å omgå utbredelsesmodellen mens ekte koordinater beholdes for vær, soloppgang/solnedgang og eksport.';
 }

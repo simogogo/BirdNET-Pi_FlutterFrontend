@@ -1643,4 +1643,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Per vokalisasi';
+
+  @override
+  String get geoFilterEnabled => 'Filter Geografis & Musiman (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Menyaring deteksi berdasarkan koordinat dan minggu dalam setahun. Matikan untuk melewati geomodel sambil tetap menyimpan koordinat asli untuk cuaca, matahari terbit/terbenam, dan ekspor.';
 }

@@ -1645,4 +1645,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'По вокализация';
+
+  @override
+  String get geoFilterEnabled => 'Географски и сезонен филтър (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Филтрира детекциите по вашите координати и седмицата от годината. Изключете, за да пропуснете геомодела, като запазите реалните координати за време, изгрев/залез и експорти.';
 }

@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Luokittelemattomat",
   "vocalizationsInPeriod": "Ääntelyt jaksolla",
   "timelineTotal": "Yhteensä",
-  "timelineByVocalization": "Ääntelyn mukaan"
+  "timelineByVocalization": "Ääntelyn mukaan",
+  "geoFilterEnabled": "Maantieteellinen ja vuodenaikasuodatin (Geomodel)",
+  "geoFilterEnabledSubtitle": "Suodattaa havainnot koordinaattien ja vuoden viikon perusteella. Poista käytöstä ohittaaksesi levinneisyysmallin säilyttäen todelliset koordinaatit säälle, auringonnousulle/-laskulle ja vienneille."
 }

@@ -1649,4 +1649,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get timelineByVocalization => 'Per vocalisatie';
+
+  @override
+  String get geoFilterEnabled => 'Geografisch & seizoensfilter (Geomodel)';
+
+  @override
+  String get geoFilterEnabledSubtitle =>
+      'Filtert detecties op basis van uw coördinaten en de week van het jaar. Schakel uit om het verspreidingsmodel over te slaan terwijl echte coördinaten behouden blijven voor weer, zonsopgang/-ondergang en exports.';
 }

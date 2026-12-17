@@ -681,6 +681,7 @@
   "vocalizationUnclassified": "Unclassified",
   "vocalizationsInPeriod": "Vocalizations in period",
   "timelineTotal": "Total",
-  "timelineByVocalization": "By vocalization"
+  "timelineByVocalization": "By vocalization",
+  "geoFilterEnabled": "Geographic & Seasonal Filter (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filter detections using your coordinates and week of the year. Turn off to bypass the range model while keeping real coordinates for weather, sunrise/sunset, and exports."
 }
-

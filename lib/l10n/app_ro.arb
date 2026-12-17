@@ -675,5 +675,7 @@
   "vocalizationUnclassified": "Neclasificate",
   "vocalizationsInPeriod": "Vocalizări în perioadă",
   "timelineTotal": "Total",
-  "timelineByVocalization": "După vocalizare"
+  "timelineByVocalization": "După vocalizare",
+  "geoFilterEnabled": "Filtru geografic și sezonier (Geomodel)",
+  "geoFilterEnabledSubtitle": "Filtrează detecțiile folosind coordonatele și săptămâna din an. Dezactivați pentru a ignora geomodelul păstrând coordonatele reale pentru vreme, răsărit/apus și exporturi."
 }
